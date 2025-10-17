@@ -1,4 +1,4 @@
-## Publishing Messages
+# Publishing Messages
 
 In FastPubSub, a Publisher is a high-level interface responsible for sending messages to a Google Cloud Pub/Sub topic. Its primary job is to simplify the publishing process by abstracting away the low-level details, allowing you to focus on your application's business logic.
 
@@ -18,7 +18,7 @@ FastPubSub offers two patterns for publishing: using the central broker for maxi
 
 ## Publishing Directly with the Broker
 
-This is the most direct and flexible way to publish a message. You call the .publish() method on your central broker object, specifying the destination topic for each call.
+This is the most direct and flexible way to publish a message. You call the `broker.publish()` method on your central broker object, specifying the destination topic for each call.
 
 This approach is best when you need to publish messages to many different topics from within the same function, or when your publishing needs are simple and infrequent, such as in a script or a small service.
 
@@ -76,7 +76,7 @@ await user_events_publisher.publish(data={"event": "login"})
 
 ### Example: Dependency Injection in a Use Case
 
-This pattern is perfectly suited for clean architecture and dependency injection. The example below shows a MyAwesomeUseCase class that accepts a Publisher instance. This decouples the business logic from the broker and even from fastpubsub itself, making it much easier to test.
+This pattern is perfectly suited for clean architecture and dependency injection. The example below shows a `MyAwesomeUseCase` class that accepts a Publisher instance. This decouples the business logic from the broker and even from fastpubsub itself, making it much easier to test.
 
 ```python
 from typing import Any
@@ -100,7 +100,6 @@ class User(BaseModel):
     name: str
     age: int
 
-# --- Application Setup ---
 broker = PubSubBroker(project_id="your-gcp-project-id")
 app = FastPubSub(broker)
 
@@ -122,15 +121,15 @@ async def receive_new_user(user: User) -> dict[str, str]:
 
 #### Advantages and Pitfalls
 
-This pattern leads to highly readable and reusable code (user_publisher.publish(...)). It is ideal for dependency injection, which simplifies unit testing (you can easily mock the publisher object). It also promotes the single-responsibility principle, as modules are given only the publishers they need.
+This pattern leads to highly readable and reusable code (`user_publisher.publish(...)`). It is ideal for dependency injection, which simplifies unit testing (you can easily mock the publisher object). It also promotes the single-responsibility principle, as modules are given only the publishers they need.
 
 On the other hand, it requires a minor, one-time setup for each dedicated topic. This might feel like boilerplate if you have dozens of topics being published from a single module, in which case the direct broker method might be more appropriate for that specific scenario.
 
 ## Recap
 
-In this section, you've learned the different ways to publish messages with fastpubsub. Here are the key points:
+In this section, you've learned the different ways to publish messages with FastPubSub. Here are the key points:
 
-- **Two Publishing Patterns:** You can publish messages either directly via the flexible broker.publish() method or by creating a reusable, topic-specific Publisher object with broker.publisher("topic").
-- **Automatic Serialization:** fastpubsub automatically handles data serialization for you, converting Pydantic models and dictionaries to JSON, strings to UTF-8, and sending bytes as-is.
-- **Choose the Right Tool:** Use the direct broker.publish() for maximum flexibility, simple scripts, or when the destination topic is dynamic. Use a dedicated Publisher object when you need readable, reusable, and testable code for specific topics, especially when using dependency injection in a larger application.
+- **Two Publishing Patterns:** You can publish messages either directly via the flexible broker.publish() method or by creating a reusable, topic-specific Publisher object with `broker.publisher("topic")`.
+- **Automatic Serialization:** FastPubSub automatically handles data serialization for you, converting Pydantic models and dictionaries to JSON, strings to UTF-8, and sending bytes as-is.
+- **Choose the Right Tool:** Use the direct `broker.publish()` for maximum flexibility, simple scripts, or when the destination topic is dynamic. Use a dedicated `Publisher` object when you need readable, reusable, and testable code for specific topics, especially when using dependency injection in a larger application.
 - **Always Async:** All publishing operations are asynchronous and must be called with await to prevent blocking the event loop.
