@@ -6,7 +6,7 @@
     - [Publishing to Topics](https://github.com/matheusvnm/fastpubsub/wiki/Publishing-to-Topics)
     - [Lifespan and Hooks]()
     - [Message Lifecycle and Acknowledgement]()
-    - [Routers and Hierarchy]()
+    - [Routers and Hierarchy (Modular Applications)]()
     - [Middlewares and Hierarchy]()
     - [Command line Interface (CLI)]()
     - [FastAPI Integration]()
