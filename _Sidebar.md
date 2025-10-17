@@ -8,7 +8,7 @@
     - [Message Lifecycle and Acknowledgement]()
     - [Routers and Hierarchy (Modular Applications)]()
     - [Middlewares and Hierarchy]()
-    - [Command line Interface (CLI)]()
+    - [Command-line Interface (CLI)]()
     - [FastAPI Integration]()
     - [Embedded Observability and Logging]()
  - [Production Deployment Guide](https://github.com/matheusvnm/fastpubsub/tree/dev/docs/learn/deployment/00.index.md) 
