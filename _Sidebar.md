@@ -1,7 +1,7 @@
 - [Features](https://github.com/matheusvnm/fastpubsub/tree/dev/docs/features/00.index.md)
 - [Getting Started](https://github.com/matheusvnm/fastpubsub/tree/dev/docs/learn/00.index.md)
 - [Introduction to Google PubSub](https://github.com/matheusvnm/fastpubsub/tree/dev/docs/learn/01.intro-pubsub.md)
- - [Introduction to Async/Await](https://github.com/matheusvnm/fastpubsub/tree/dev/docs/learn/02.intro-async-await.md)
+   - [Introduction to Async/Await](https://github.com/matheusvnm/fastpubsub/tree/dev/docs/learn/02.intro-async-await.md)
    - [Tutorial: User Guide](https://github.com/matheusvnm/fastpubsub/tree/dev/docs/learn/tutorial/00.index.md)
         - [Subscribing to Topics](https://github.com/matheusvnm/fastpubsub/tree/dev/docs/learn/tutorial/01.subscription.md)
         - [Publishing to Topics](https://github.com/matheusvnm/fastpubsub/tree/dev/docs/learn/tutorial/02.publishing.md)
