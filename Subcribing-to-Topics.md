@@ -76,7 +76,7 @@ FastPubSub is an *asyncio-native* framework, which means your message handlers *
 
 ### Blocking Operation (Don't do this\!)
 
-A blocking call freezes the event loop. Any other tasks, like incoming HTTP requests, will be stalled until the blocking call finishes. The diagram below show an example of such occourence:
+As mentioned blocking calls freezes the event loop. Any other tasks, like incoming HTTP requests, will be stalled until the blocking call finishes. The diagram below show an example of such occourence:
 
 ```mermaid
 sequenceDiagram
@@ -105,12 +105,12 @@ sequenceDiagram
 
 **4.** The application is completely unresponsive and cannot even begin to process the API request due to event loop being blocked.
 
-**5.** After a long wait, the client's request times out. The application's performance is severely degraded.
+**5.** After a long wait, the client's request times out with the application's performance severely degraded.
 
 
 ### Non-Blocking Operation (The correct way)
 
-An `await` call yields control back to the event loop, allowing it to work on other tasks while waiting for the operation to complete. The diagramon below shows how it would play out:
+On the other hand, non-blocking calls with a explicit `await` yields control back to the event loop, allowing it to work on other tasks while waiting for the operation to complete. The diagram below shows how it would play out:
 
 ```mermaid
 sequenceDiagram
