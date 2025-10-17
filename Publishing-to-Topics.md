@@ -125,7 +125,7 @@ This pattern leads to highly readable and reusable code (`user_publisher.publish
 
 On the other hand, it requires a minor, one-time setup for each dedicated topic. This might feel like boilerplate if you have dozens of topics being published from a single module, in which case the direct broker method might be more appropriate for that specific scenario.
 
-## Recap
+# Recap
 
 In this section, you've learned the different ways to publish messages with FastPubSub. Here are the key points:
 
