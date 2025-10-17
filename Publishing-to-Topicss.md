@@ -10,7 +10,7 @@ In FastPubSub, a Publisher is a high-level interface responsible for sending mes
 
 - **Automatic Data Serialization:** The publisher intelligently converts your Python data into the byte strings that Pub/Sub requires. This built-in serialization logic removes boilerplate and ensures consistency:
 
-    - The pydantic `BaseModel` and `dict` objects are automatically serialized into a JSON byte string (e.g., {"key": "value"} becomes b'{"key": "value"}').
+    - The pydantic `BaseModel` and `dict` objects are automatically serialized into a JSON byte string (e.g., `{"key": "value"}` becomes `b'{"key": "value"}'`).
     - The `str` objects are encoded to UTF-8 bytes (e.g., "hello" becomes b'hello').
     - The `bytes` objects are sent as-is, giving you full control for custom serialization formats like **Protobuf** or **Avro**.
 
