@@ -123,8 +123,8 @@ sequenceDiagram
         Sub->>App: await asyncio.sleep(5)
         Note right of App: event loop is free!
     and An API request arrives concurrently
-        Browser/Client->>App: GET /health
-        App->>App: handle_health_check(request)
+        Browser/Client->>App: GET /alive
+        App->>App: handle_liveness_check(request)
         App->>Browser/Client: 200 OK (Instant Response)
         Note over Browser/Client, App: After 5s, the event loop resumes the handler.
     end
