@@ -64,7 +64,7 @@ This approach involves creating a Publisher object that is pre-configured for a 
 
 ### How it Works
 
-You create a publisher instance from the broker using broker.publisher("my-topic-name"). This object is lightweight and simply holds the configuration for the topic. The underlying connection is still managed efficiently by the broker. This object can then be reused or, more importantly, injected as a dependency into other parts of your application.
+You create a publisher instance from the broker using `broker.publisher("my-topic-name")`. This object is lightweight and simply holds the configuration for the topic. The underlying connection is still managed efficiently by the broker. This object can then be reused or, more importantly, injected as a dependency into other parts of your application.
 
 ```python
 # Create a topic-specific publisher once
@@ -129,7 +129,7 @@ On the other hand, it requires a minor, one-time setup for each dedicated topic.
 
 In this section, you've learned the different ways to publish messages with FastPubSub. Here are the key points:
 
-- **Two Publishing Patterns:** You can publish messages either directly via the flexible broker.publish() method or by creating a reusable, topic-specific Publisher object with `broker.publisher("topic")`.
+- **Two Publishing Patterns:** You can publish messages either directly via the flexible `broker.publish()` method or by creating a reusable, topic-specific Publisher object with `broker.publisher("topic")`.
 - **Automatic Serialization:** FastPubSub automatically handles data serialization for you, converting Pydantic models and dictionaries to JSON, strings to UTF-8, and sending bytes as-is.
 - **Choose the Right Tool:** Use the direct `broker.publish()` for maximum flexibility, simple scripts, or when the destination topic is dynamic. Use a dedicated `Publisher` object when you need readable, reusable, and testable code for specific topics, especially when using dependency injection in a larger application.
 - **Always Async:** All publishing operations are asynchronous and must be called with await to prevent blocking the event loop.
