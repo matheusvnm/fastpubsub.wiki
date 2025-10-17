@@ -2,14 +2,16 @@
 
 FastPubSub is a modern, high-performance framework for building applications that process event messages on Google PubSub. It is built on top of FastAPI, Pydantic, and the standard Google PubSub Python SDK to provide an easy-to-use and intuitive development experience.
 
-FastPubSub is designed to simplify the development of Pub/Sub consumers by handling the complexities of asynchronous message processing. It provides a simple and intuitive way to define subscribers and publishers, allowing you to focus on your application's business logic.
+FastPubSub is designed to simplify the development of Pub/Sub consumers by handling the complexities of asynchronous message processing. It provides a simple and intuitive way to define subscribers and publishers, allowing you to focus on your application's business logic. 
 
 FastPubSub uses the pull subscription model to receive messages from Pub/Sub. This means that the application actively polls for new messages from the subscription. This is the most common and flexible way to consume messages from Pub/Sub.
 
 
 # What are the main FastPubSub objects
 
-The FastPubSub has two classes that are the backbone off an application: The `FastPubSub` and `PubSubBroker`. The `FastPubSub` object is the main entry point of your application. It is a FastAPI application, which means you can also use it to create REST APIs. The `PubSubBroker` is responsible for managing the connection with Google Pub/Sub and for handling subscribers and publishers. Every configuration related to PubSub will be attached to the broker instead of the `FastPubSub`. That means that you can use all FastAPI features like middlewares and lifespan with the application object while still integrating with the broker. For that, `FastPubSub` object takes a `PubSubBroker` instance as an argument. The broker is only the bridge between your application and Pub/Sub.
+The FastPubSub has two classes that are the backbone off an application: The `FastPubSub` and `PubSubBroker`. The `FastPubSub` object is the main entry point of your application. It is a FastAPI application, which means you can also use it to create REST APIs. The `PubSubBroker` is responsible for managing the connection with Google Pub/Sub and for handling subscribers and publishers. 
+
+Every configuration related to PubSub will be attached to the broker instead of the `FastPubSub`. That means that you can use all FastAPI features like middlewares and lifespan with the application object while still integrating with the broker. For that, `FastPubSub` object takes a `PubSubBroker` instance as an argument. The broker is only the bridge between your application and Pub/Sub.
 
 ---
 # Quick Start
