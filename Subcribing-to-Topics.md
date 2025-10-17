@@ -1,4 +1,4 @@
-# What is a FastPubSub Subscription
+# What is a Subscription in FastPubSub
 
 A **subscription** is a named resource that represents a stream of messages from a single, specific topic. Your application consumes messages by listening to a subscription. In **FastPubSub**, this is managed elegantly through its *asyncio-native* broker. In other words, **FastPubSub** manages you "subscribers" that are attached to the PubSub Service subscriptions.
 
