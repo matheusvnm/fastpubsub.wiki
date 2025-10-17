@@ -8,7 +8,7 @@ To handle messages that consistently fail to be processed, a subscription can be
 
 ---
 
-## Pub/Sub Communication Patterns
+# Pub/Sub Communication Patterns
 
 The architecture of topics and subscriptions in Pub/Sub enables highly flexible communication patterns. When designing your system, you'll likely use one of the following strategies:
 
