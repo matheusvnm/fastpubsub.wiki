@@ -38,14 +38,14 @@ While the list of options is extensive, you only need to provide the essentials:
 
 The parameters in the decorator can be grouped into three categories that define how your subscriber behaves.
 
-## 1\. Lifecycle Control
+## The Lifecycle Control Policies
 
 These settings manage the existence of the Pub/Sub resources on Google Cloud when your application starts.
 
   * `autocreate: bool`: If set to `True`, FastPubSub will automatically create the topic and the subscription on application startup if they don't already exist. This is incredibly useful for development and automated deployments.
   * `autoupdate: bool`: If a subscription already exists, setting this to `True` will update its configuration to match the parameters defined in the decorator. **Note:** This only updates *updatable* fields (see below) and will not create the topic if it's missing.
 
-## 2\. Subscription Behavior (Server-Side)
+## The Subscription Behavior Policies (Server-Side)
 
 These settings configure the subscription's behavior directly on Google Cloud. Some of these can only be set upon creation.
 
@@ -61,7 +61,7 @@ These settings configure the subscription's behavior directly on Google Cloud. S
       * `ack_deadline_seconds: int`: The time your handler has to acknowledge (`ack`) a message before Pub/Sub assumes it failed and attempts redelivery (Updatable).
       * `min_backoff_delay_secs: int` and `max_backoff_delay_secs: int`: Configure the exponential backoff delay for retrying messages that are negatively acknowledged (`nack`) (Only on Creation).
 
-## 3\. Handler Behavior (Client-Side)
+## The Consumer Behavior Policies (Client-Side)
 
 These settings control how the FastPubSub client processes messages.
 
