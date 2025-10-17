@@ -5,7 +5,7 @@
     - [Subscribing to Topics](https://github.com/matheusvnm/fastpubsub/wiki/Subcribing-to-Topics)
     - [Publishing to Topics](https://github.com/matheusvnm/fastpubsub/wiki/Publishing-to-Topics)
     - [Lifespan and Hooks]()
-    - [Acknowledgement]()
+    - [Message Lifecycle and Acknowledgement]()
     - [Routers and Hierarchy]()
     - [Middlewares and Hierarchy]()
     - [Command line Interface (CLI)]()
