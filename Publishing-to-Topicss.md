@@ -4,7 +4,7 @@ In FastPubSub, a **Publisher** is a high-level object responsible for sending me
 
 ## Core Responsibilities
 
-- **Efficient Connection Management:** The publisher manages the underlying gRPC client used to communicate with Google Cloud. It intelligently opens/close the connections, which significantly reduces the risk of publishing operations keep socket opened and minimizes resource consumption, a critical factor for high-throughput applications.
+- **Efficient Connection Management:** The publisher manages the underlying gRPC client used to communicate with Google Cloud. It intelligently opens/close the connections, which significantly reduces the risk of publishing operations keeping socket open, which would increase resource consumption, a critical factor for high-throughput applications.
 
 - **Asynchronous Operations:** All publishing calls are `async` functions. This means when you publish a message, your application can yield control back to the `asyncio` event loop to handle other tasks (like serving an API request) while it waits for the publish operation to complete in the background. This non-blocking nature is essential for building responsive services.
 
