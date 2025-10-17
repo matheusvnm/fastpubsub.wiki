@@ -1,6 +1,6 @@
 # Publishing Messages
 
-In FastPubSub, a Publisher is a high-level interface responsible for sending messages to a Google Cloud Pub/Sub topic. Its primary job is to simplify the publishing process by abstracting away the low-level details, allowing you to focus on your application's business logic.
+In FastPubSub, a **Publisher** is a high-level object responsible for sending messages to a Google Cloud Pub/Sub topic. Its primary job is to simplify the publishing process by abstracting away the low-level details, allowing you to focus on your application's business logic.
 
 ## Core Responsibilities
 
