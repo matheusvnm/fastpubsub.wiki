@@ -160,6 +160,11 @@ async def handle_push_message(data: PushMessage):
 
 ---
 
+
+# Known Limitations 
+
+TODO: Add a description about the use of unary pull rather than streaming pull.
+
 # Recap
 
 In this section, you've learned:
