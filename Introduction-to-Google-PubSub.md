@@ -63,9 +63,6 @@ Kafka's parallelism is fundamentally based on **partitions**. A Kafka topic is d
 In contrast, Pub/Sub employs a more dynamic and elastic model of **per-message parallelism**. It abstracts the concept of partitions away from the user, instead load-balancing individual messages across all available subscriber clients connected to a single subscription. This allows for massive, fine-grained scaling without manual intervention. You can have thousands of subscriber clients pulling from the same subscription, and Pub/Sub will automatically and efficiently distribute the workload among them. This makes scaling your consumer fleet up or down a much simpler and more fluid process, perfectly aligning with the dynamic nature of cloud-native applications.
 
 
-
-Of course. Here is a recap section that summarizes the key takeaways from your documentation.
-
 # Recap
 
 In this document, we've explored the fundamentals of Google Cloud Pub/Sub. Here are the key points to remember:
