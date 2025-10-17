@@ -22,18 +22,18 @@ For a more detailed exploration of these concepts and other fundamentals, refer 
 
 ---
 
-## Subscription Delivery Types
+# Subscription Delivery Types
 
 A key part of a subscriber's design is choosing *how* it receives messages. Pub/Sub offers three distinct delivery methods to suit different application needs.
 
-### Push Delivery
+## Push Delivery
 With **push** delivery, Pub/Sub initiates contact and sends messages to your subscriber application at a pre-configured webhook endpoint. You provide a publicly accessible HTTPS URL, and Pub/Sub will POST messages to it as they arrive.
 
 * **How it works:** Pub/Sub acts as an HTTP client, sending a POST request with the message data to your endpoint. Your application must acknowledge or negactively acknowledge the message by returning a HTTP status codes (e.g., `200 OK`, `500 Internal Server Error`).
 * **When to use it:** This method is perfect for serverless applications or REST APIs (like your FastAPI app) that are already designed to receive webhooks. It simplifies the subscriber logic since you don't need to implement a polling mechanism.
 * **Pitfalls:** This model's primary challenge lies in its requirement for a accessible HTTPS endpoint. This introduces significant security (if its public) or networking complexity (if its private), as the application should implement some authentication logic to validate incoming request tokens. Furthermore, the subscriber has no control over the delivery rate, making it vulnerable to the "thundering herd" problem, where a sudden burst of messages can overwhelm the endpoint's capacity.
 
-### Pull Delivery
+## Pull Delivery
 
 The pull delivery strategy can be implemented using two different variations a (synchronous and asynchronous) as follows:
 
@@ -51,7 +51,7 @@ The pull delivery strategy can be implemented using two different variations a (
 
 ---
 
-## Pub/Sub vs. Kafka: The Parallelism Model
+# Pub/Sub vs. Kafka: The Parallelism Model
 
 The way Pub/Sub handles parallelism is a significant differentiator when compared to technologies like Apache Kafka.
 
@@ -64,7 +64,7 @@ In contrast, Pub/Sub employs a more dynamic and elastic model of **per-message p
 
 Of course. Here is a recap section that summarizes the key takeaways from your documentation.
 
-## Recap
+# Recap
 
 In this document, we've explored the fundamentals of Google Cloud Pub/Sub. Here are the key points to remember:
 
