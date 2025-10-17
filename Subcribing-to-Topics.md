@@ -97,15 +97,11 @@ sequenceDiagram
 
 **What is happening here:**
 
-**1.** A message is pulled from Pub/Sub, and the event loop gives control to the Pub/Sub Handler (your function).
-
-**2.** The handler executes `time.sleep(5)`, a blocking call that freezes the entire thread.
-
-**3.** While the handler is blocked, a Client sends a `GET /alive` request to the API.
-
-**4.** The application is completely unresponsive and cannot even begin to process the API request due to event loop being blocked.
-
-**5.** After a long wait, the client's request times out with the application's performance severely degraded.
+1. A message is pulled from Pub/Sub, and the event loop gives control to the Pub/Sub Handler (your function).
+2. The handler executes `time.sleep(5)`, a blocking call that freezes the entire thread.
+3. While the handler is blocked, a Client sends a `GET /alive` request to the API.
+4. The application is completely unresponsive and cannot even begin to process the API request due to event loop being blocked.
+5. After a long wait, the client's request times out with the application's performance severely degraded.
 
 
 ### Non-Blocking Operation (The correct way)
@@ -132,15 +128,11 @@ sequenceDiagram
 
 **What is happening here:**
 
-**1.** A message is pulled, and the event loop gives control to the Pub/Sub Handler.
-
-**2.** The handler executes `await asyncio.sleep(5)`. The `await` keyword pauses the handler and yields control back to the event loop.
-
-**3.** While the handler is paused, a Client sends a `GET /alive` request to the API.
-
-**4.** The event loop is free and immediately processes the request, calls the API endpoint, and returns a `200 OK` response to the client. The API remains fast and responsive.
-
-**5.** After the 5-second non-blocking sleep is over, the event loop will resume the handler where it left off.
+1. A message is pulled, and the event loop gives control to the Pub/Sub Handler.
+2. The handler executes `await asyncio.sleep(5)`. The `await` keyword pauses the handler and yields control back to the event loop.
+3. While the handler is paused, a Client sends a `GET /alive` request to the API.
+4. The event loop is free and immediately processes the request, calls the API endpoint, and returns a `200 OK` response to the client. The API remains fast and responsive.
+5. After the 5-second non-blocking sleep is over, the event loop will resume the handler where it left off.
 
 
 -----
