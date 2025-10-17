@@ -72,9 +72,7 @@ These settings control how the FastPubSub client processes messages.
 
 # The Importance of Async
 
-FastPubSub is an *asyncio-native* library, which means your message handlers **must** be `async def` functions.
-
-This design is critical for performance. An `asyncio` application runs on a single thread managed by an event loop. This single thread juggles multiple tasks, such as handling incoming Pub/Sub messages and serving HTTP requests (if using the FastAPI integration). A task can only be paused when it encounters an `await` keyword, allowing the event loop to switch to another task. If you use a blocking operation like `time.sleep()` instead of `await asyncio.sleep()`, you freeze the entire thread. No other tasks can run, causing your application to become unresponsive.
+FastPubSub is an *asyncio-native* framework, which means your message handlers **must** be `async def` functions. This design is critical for performance. An `asyncio` application runs on a single thread managed by an event loop. This single thread juggles multiple tasks, such as handling incoming Pub/Sub messages and serving HTTP requests (if using the FastAPI integration). A task can only be paused when it encounters an `await` keyword, allowing the event loop to switch to another task. If you use a blocking operation like `time.sleep()` instead of `await asyncio.sleep()`, you freeze the entire thread. No other tasks can run, causing your application to become unresponsive.
 
 ### Blocking Operation (Don't do this\!)
 
