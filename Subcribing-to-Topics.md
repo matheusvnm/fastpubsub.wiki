@@ -1,9 +1,9 @@
-# What is a Subscription in FastPubSub
+## What is a Subscriber in FastPubSub
 
-A **subscription** is a named resource that represents a stream of messages from a single, specific topic. Your application consumes messages by listening to a subscription. In **FastPubSub**, this is managed elegantly through its *asyncio-native* broker. In other words, **FastPubSub** manages your "subscribers" that are attached to the PubSub Service subscriptions.
+A **subscriber** is a consumer of messages with a message handler that is attached to **subscription**. A **subscription** is a named resource that represents a stream of messages from a single, specific topic. Your application consumes messages by listening to a subscription. In **FastPubSub**, this is managed elegantly through its *asyncio-native* broker. In other words, **FastPubSub** manages your "subscribers" that are attached to the PubSub Service subscriptions.
 
 
-## Defining a Subscriber
+### How to Define a Subscriber
 
 The primary way to define a subscriber in FastPubSub is with the `@broker.subscriber` decorator. This powerful decorator registers an `async` function as a message handler for a specific topic, automatically managing the connection, message fetching, and acknowledgment lifecycle for you.
 
@@ -61,7 +61,7 @@ These settings configure the subscription's behavior directly on Google Cloud. S
       * `ack_deadline_seconds: int`: The time your handler has to acknowledge (`ack`) a message before Pub/Sub assumes it failed and attempts redelivery (Updatable).
       * `min_backoff_delay_secs: int` and `max_backoff_delay_secs: int`: Configure the exponential backoff delay for retrying messages that are negatively acknowledged (`nack`) (Only on Creation).
 
-## The Consumer Behavior Policies (Client-Side)
+### The Consumer Behavior Policies (Client-Side)
 
 These settings control how the FastPubSub client processes messages.
 
