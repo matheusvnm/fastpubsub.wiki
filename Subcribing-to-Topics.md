@@ -137,7 +137,7 @@ sequenceDiagram
 
 -----
 
-# Handling Push Subscriptions
+## Handling Push Subscriptions
 
 While FastPubSub is designed for high-performance **pull-based** consumption, you can easily handle messages from an existing **push** subscription using its FastAPI integration.
 
