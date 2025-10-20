@@ -107,4 +107,4 @@ The framework is actively developed with the following features planned for futu
 * **You Have Control Over Errors:**
   * `raise Drop()` to permanently discard a message (`ack`).
   * `raise Retry()` to explicitly ask for a redelivery (`nack`).
-  * Any other exception is treated as an unexpected failure and results in a `nack `to ensure the message is not lost.
+  * Any other exception is treated as an unexpected failure and results in a `nack` to ensure the message is not lost.
