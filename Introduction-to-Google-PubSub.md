@@ -28,7 +28,7 @@ For a more detailed exploration of these concepts and other fundamentals, refer 
 
 A key part of a subscriber's design is choosing *how* it receives messages. Pub/Sub offers three distinct delivery methods to suit different application needs.
 
-## Push Delivery
+### Push Delivery
 With **push** delivery, Pub/Sub initiates contact and sends messages to your subscriber application at a pre-configured webhook endpoint. You provide a publicly accessible HTTPS URL, and Pub/Sub will POST messages to it as they arrive.
 
 * **How it works:** Pub/Sub acts as an HTTP client, sending a POST request with the message data to your endpoint. Your application must acknowledge or negactively acknowledge the message by returning a HTTP status codes (e.g., `200 OK`, `500 Internal Server Error`).
