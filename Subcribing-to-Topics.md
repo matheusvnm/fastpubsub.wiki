@@ -65,9 +65,8 @@ These settings configure the subscription's behavior directly on Google Cloud. S
 
 These settings control how the FastPubSub client processes messages.
 
-  * `middlewares`: A sequence of middlewares to wrap your message handler, allowing you to add cross-cutting concerns like logging, metrics, or custom error handling.
-  * `max_messages`: The maximum number of messages the client will process concurrently. This acts as a flow control mechanism to prevent your service from being overwhelmed.
-
+  * `max_messages: int`: The maximum number of messages the client will process concurrently. This acts as a flow control mechanism to prevent your service from being overwhelmed.
+ * `middlewares: Sequence[type[BaseMiddleware]] | None`: A sequence of middlewares to wrap your message handler, allowing you to add cross-cutting concerns like logging, metrics, or custom error handling.
 -----
 
 ## The Importance of Async
