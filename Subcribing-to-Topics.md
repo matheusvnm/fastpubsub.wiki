@@ -3,7 +3,7 @@
 A **subscription** is a named resource that represents a stream of messages from a single, specific topic. Your application consumes messages by listening to a subscription. In **FastPubSub**, this is managed elegantly through its *asyncio-native* broker. In other words, **FastPubSub** manages your "subscribers" that are attached to the PubSub Service subscriptions.
 
 
-# Defining a Subscriber
+## Defining a Subscriber
 
 The primary way to define a subscriber in FastPubSub is with the `@broker.subscriber` decorator. This powerful decorator registers an `async` function as a message handler for a specific topic, automatically managing the connection, message fetching, and acknowledgment lifecycle for you.
 
@@ -34,18 +34,18 @@ While the list of options is extensive, you only need to provide the essentials:
 
 ---
 
-# Subscription Configuration Explained
+## Subscription Configuration Explained
 
 The parameters in the decorator can be grouped into three categories that define how your subscriber behaves.
 
-## The Lifecycle Control Policies
+### The Lifecycle Control Policies
 
 These settings manage the existence of the Pub/Sub resources on Google Cloud when your application starts.
 
   * `autocreate: bool`: If set to `True`, FastPubSub will automatically create the topic and the subscription on application startup if they don't already exist. This is incredibly useful for development and automated deployments.
   * `autoupdate: bool`: If a subscription already exists, setting this to `True` will update its configuration to match the parameters defined in the decorator. **Note:** This only updates *updatable* fields (see below) and will not create the topic if it's missing.
 
-## The Subscription Behavior Policies (Server-Side)
+### The Subscription Behavior Policies (Server-Side)
 
 These settings configure the subscription's behavior directly on Google Cloud. Some of these can only be set upon creation.
 
@@ -70,7 +70,7 @@ These settings control how the FastPubSub client processes messages.
 
 -----
 
-# The Importance of Async
+## The Importance of Async
 
 FastPubSub is an *asyncio-native* framework, which means your message handlers **must** be `async def` functions. This design is critical for performance. An `asyncio` application runs on a single thread managed by an event loop. This single thread juggles multiple tasks, such as handling incoming Pub/Sub messages and serving HTTP requests (if using the FastAPI integration). A task can only be paused when it encounters an `await` keyword, allowing the event loop to switch to another task. If you use a blocking operation like `time.sleep()` instead of `await asyncio.sleep()`, you freeze the entire thread. No other tasks can run, causing your application to become unresponsive.
 
@@ -161,7 +161,7 @@ async def handle_push_message(data: PushMessage):
 ---
 
 
-# Known Limitations 
+## Known Limitations 
 
 TODO: Add a description about the use of unary pull rather than streaming pull.
 TODO: Add that we only support message: Message input for now.
