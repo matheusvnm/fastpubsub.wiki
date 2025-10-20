@@ -33,7 +33,7 @@ sequenceDiagram
 
 ```
 
-## How FastPubSub deals with errors
+### How FastPubSub deals with errors
 
 Error handling is a critical part of any message-based system. FastPubSub provides a powerful and explicit model for managing both expected and unexpected failures.
 
