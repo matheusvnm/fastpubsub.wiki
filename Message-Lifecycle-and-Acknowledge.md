@@ -33,20 +33,71 @@ sequenceDiagram
 
 ```
 
-
 ## How FastPubSub deals with errors
 
-1--Specialized Drop error.
-1.1--Usado para fazer o drop da mensagem forçado
-2--Specialized Retry error.
-3--Unhandled exceptions.
+Error handling is a critical part of any message-based system. FastPubSub provides a powerful and explicit model for managing both expected and unexpected failures.
 
+#### Controlled Acknowledgment with `Drop`
 
-## Future Development
+Sometimes, you receive a message that you cannot process, but you don't want it to be retried. This could be a "poison pill" message with malformed data or an event that is no longer relevant. For these cases, FastPubSub provides the `Drop` exception.
 
-1. Adição de Exception Handlers parecidos com FastAPI
-2. Adição de politicas de acknowledge (Ao chegar a mensagem, ao finalizar a mensagem)
-3. Exception Policies for Serialization Errors (Se falhar a serialização ack ou nack ou direto para dlq). Será feito quando tivermos serialização da mensagem recebida via pydantic com annotations.
+* **What it does:** Raising Drop tells the broker to **ack()** the message. This permanently removes it from the queue, preventing it from being redelivered or sent to a Dead-Letter Topic (DLT).
+* **When to use it:** Use this when a message is valid from Pub/Sub's perspective but invalid for your business logic, and you know it will never be processable.
 
+```
+from fastpubsub.exceptions import Drop
+
+# Assume that the broker and app is configured
+
+@broker.subscriber(...)
+async def handle_events(message: Message):
+    event_attributes = message.attributes
+    if event_attributes.get("schema_version") == "v1":
+        # We no longer support v1 events, so we drop them.
+        raise Drop("Schema version v1 is deprecated.")
+
+    # Process v2+ events...
+```
+
+#### Controlled Retries with `Retry`
+
+For temporary, recoverable errors (e.g., a database is temporarily unavailable, a downstream API times out), you want Pub/Sub to redeliver the message later. The `Retry` exception makes this intent clear. By default FastPubSub will configure you subscription to make a [Exponential Backoff Retry](https://cloud.google.com/pubsub/docs/subscription-retry-policy) so there is no risk of flooding you consumer in a loop of temporarily failed messages.
+
+* **What it does:** Raising Retry tells the broker to `nack()` the message. Google Pub/Sub will hold the message and attempt to redeliver it after a backoff period.
+* **When to use it** Use this for any transient error where you expect a future attempt to succeed.
+
+```
+from fastpubsub.exceptions import Retry
+import httpx
+
+# Assume that the broker and app is configured
+
+@broker.subscriber(...)
+async def handle_order(message: Message):
+    order_id = json.loads(message.data)["order_id"]
+    try:
+        async with httpx.AsyncClient() as client:
+            await client.post(f"https://downstream.service/process/{order_id}")
+    except httpx.TimeoutException:
+        # The service is slow, let's retry later.
+        raise Retry("Downstream service timed out.")
+```
+
+#### The Safety Net: Unhandled Exceptions
+
+Any exception that is not `Drop` or `Retry` is considered an unhandled, unexpected error. FastPubSub default behavior acts as a safety net.
+
+* **What it does:** If your handler raises any other exception (e.g., `ValueError`, `KeyError`, `DatabaseError`), the broker will automatically catch it, log the full traceback, and `nack()` the message.
+* **When it happens:** This covers all unexpected bugs and failures in your code, ensuring that no message is accidentally lost due to an unforeseen error.
+
+## Future Development (Roadmap)
+
+The framework is actively developed with the following features planned for future releases:
+
+* **FastAPI-Style Exception Handlers:** To allow for global, reusable error handling logic. Instead of writing `try...except` blocks in every handler, you will be able to register a global handler for specific exceptions (e.g., a DatabaseConnectionErrorHandler) that can apply custom logic and decide whether to `ack` or `nack`.
+
+* **Configurable Acknowledge Policies:** To provide more control over the acknowledgment automatically. This will include policies like "ack on receive" or "ack on error" which would be useful for fire-and-forget tasks where the processing itself is allowed to fail without causing a message redelivery.
+
+* **Serialization Error Policies:** To give users explicit control over what happens when an incoming message cannot be deserialized by a Pydantic model. You will be able to configure whether a serialization failure results in an automatic `ack`, `nack`, or if the raw message should be shunted directly to a Dead-Letter Topic. This will only be possible when we implement the deserialization via annotated types on function handlers (like you do with FastAPI request schema).
 
 ## Recap
