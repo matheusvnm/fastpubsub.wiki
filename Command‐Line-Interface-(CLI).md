@@ -48,7 +48,7 @@ async def handle_notifications(message): ...
 
 To run the application with default settings (1 worker, all subscribers active):
 
-```bash
+```shell
 fastpubsub run my_project.main:app
 ```
 
@@ -57,7 +57,7 @@ fastpubsub run my_project.main:app
 
 For local development, the `--reload` flag will automatically restart the application whenever you save a file.
 
-```bash
+```shell
 fastpubsub run my_project.main:app --reload
 ```
 
@@ -68,7 +68,7 @@ fastpubsub run my_project.main:app --reload
 
 In larger applications, you might want to run only a subset of your subscribers. Use the `-s` or `--subscribers` flag, which can be specified multiple times.
 
-```bash
+```shell
 # This will only start the 'process-orders' subscriber
 fastpubsub run my_project.main:app --subscribers process-orders
 
@@ -80,7 +80,7 @@ fastpubsub run my_project.main:app -s process-orders -s send-notifications
 
 For production, you can run multiple worker processes to take advantage of multiple CPU cores.
 
-```bash
+```shell
 # This will start 4 independent worker processes
 fastpubsub run my_project.main:app --workers 4
 ```
@@ -90,7 +90,7 @@ fastpubsub run my_project.main:app --workers 4
 
 You can control the verbosity of the application and server logs, and enable structured (JSON) logging for production environments.
 
-```python
+```shell
 # Run with debug-level logging and serialize the output to JSON
 fastpubsub run my_project.main:app --log-level debug --log-serialize
 ```
@@ -98,7 +98,7 @@ fastpubsub run my_project.main:app --log-level debug --log-serialize
 
 ### Observability with APM Providers
 
-Gaining insight into your message-based application is critical. For that `fastpubsub` includes built-in support for Application Performance Monitoring (APM) providers to trace the journey of each message through your system.
+Gaining insight into your message-based application is critical. For that `fastpubsub` includes built-in support for Application Performance Monitoring (APM) providers to trace the journey of each message through your system. 
 
 Use the `--apm` flag to enable an APM provider. When enabled, fastpubsub will automatically start and end a trace for each message processed by a subscriber, making it easy to monitor processing times and track down errors.
 
@@ -107,13 +107,13 @@ Use the `--apm` flag to enable an APM provider. When enabled, fastpubsub will au
 
 To run your application with New Relic tracing enabled, first install the optional package for compatibility. :
 
-```bash
+```shell
 pip install fastpubsub[newrelic]
 ```
 
 After that you simply has to pass the provider to the run command:
 
-```bash
+```shell
 fastpubsub run my_project.main:app --workers 4 --apm newrelic
 ```
 
