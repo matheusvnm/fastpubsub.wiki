@@ -6,7 +6,7 @@
     - [Publishing to Topics](https://github.com/matheusvnm/fastpubsub/wiki/Publishing-to-Topics)
     - [Lifespan and Hooks]()
     - [Message Lifecycle and Acknowledgement](https://github.com/matheusvnm/fastpubsub/wiki/Message-Lifecycle-and-Acknowledge)
-    - [Routers and Hierarchy (Modular Applications)]()
+    - [Routers and Hierarchy for Modular Applications](https://github.com/matheusvnm/fastpubsub/wiki/Routers-and-Hierarchy-for-Modular-Applications)
     - [Middlewares and Hierarchy](https://github.com/matheusvnm/fastpubsub/wiki/Middlewares-and-Hierarchy)
     - [Command-line Interface (CLI)](https://github.com/matheusvnm/fastpubsub/wiki/Command%E2%80%90Line-Interface-(CLI))
     - [FastAPI Integration]()
