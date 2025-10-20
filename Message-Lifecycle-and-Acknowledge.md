@@ -41,10 +41,10 @@ Error handling is a critical part of any message-based system. FastPubSub provid
 
 Sometimes, you receive a message that you cannot process, but you don't want it to be retried. This could be a "poison pill" message with malformed data or an event that is no longer relevant. For these cases, FastPubSub provides the `Drop` exception.
 
-* **What it does:** Raising Drop tells the broker to **ack()** the message. This permanently removes it from the queue, preventing it from being redelivered or sent to a Dead-Letter Topic (DLT).
+* **What it does:** Raising Drop tells the broker to `ack()` the message. This permanently removes it from the queue, preventing it from being redelivered or sent to a Dead-Letter Topic (DLT).
 * **When to use it:** Use this when a message is valid from Pub/Sub's perspective but invalid for your business logic, and you know it will never be processable.
 
-```
+```python3
 from fastpubsub.exceptions import Drop
 
 # Assume that the broker and app is configured
@@ -66,7 +66,7 @@ For temporary, recoverable errors (e.g., a database is temporarily unavailable, 
 * **What it does:** Raising Retry tells the broker to `nack()` the message. Google Pub/Sub will hold the message and attempt to redeliver it after a backoff period.
 * **When to use it** Use this for any transient error where you expect a future attempt to succeed.
 
-```
+```python3
 from fastpubsub.exceptions import Retry
 import httpx
 
