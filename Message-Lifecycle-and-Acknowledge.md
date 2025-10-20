@@ -7,7 +7,7 @@ In FastPubSub, every message goes through a well-defined, robust lifecycle from 
 3. **Entering the Middleware Chain:** The Message object is then passed into a chain of middlewares. Each middleware can inspect or modify the message before passing it to the next one. We will talk more about those in the [Middlewares and Hierarchy Page](https://github.com/matheusvnm/fastpubsub/wiki/Middlewares-and-Hierarchy).
 4. **Executing the Handler:** After passing through all middlewares, the message finally reaches your decorated handler function (e.g., `@broker.subscriber(...)`). This is where your core business logic is executed.
 
-5. **Acknowledgment (The Final Step):** The outcome of your handler determines the fate of the message:
+5. **Acknowledgement (The Final Step):** The outcome of your handler determines the fate of the message:
     - **On Success**: If your handler function completes without raising an exception, the broker automatically sends an `ack()` back to Google Pub/Sub. The message is considered successfully processed and is permanently removed from the subscription.
     - **On Failure**: If your handler raises an exception, the broker catches it and determines whether to `ack()` or `nack()` the message based on the exception type. This is explained in detail below.
 
@@ -37,7 +37,7 @@ sequenceDiagram
 
 Error handling is a critical part of any message-based system. FastPubSub provides a powerful and explicit model for managing both expected and unexpected failures.
 
-#### Controlled Acknowledgment with `Drop`
+#### Controlled Acknowledgement with `Drop`
 
 Sometimes, you receive a message that you cannot process, but you don't want it to be retried. This could be a "poison pill" message with malformed data or an event that is no longer relevant. For these cases, FastPubSub provides the `Drop` exception.
 
@@ -96,7 +96,7 @@ The framework is actively developed with the following features planned for futu
 
 * **FastAPI-Style Exception Handlers:** To allow for global, reusable error handling logic. Instead of writing `try...except` blocks in every handler, you will be able to register a global handler for specific exceptions (e.g., a database connection timeout handler) that can apply custom logic and decide whether to `ack` or `nack`.
 
-* **Configurable Acknowledge Policies:** To provide more control over the acknowledgment automatically. We will include policies like "ack on receive" which would be useful for fire-and-forget tasks where the processing itself is allowed to fail without causing a message redelivery.
+* **Configurable Acknowledge Policies:** To provide more control over the acknowledgement automatically. We will include policies like "ack on receive" which would be useful for fire-and-forget tasks where the processing itself is allowed to fail without causing a message redelivery.
 
 * **Serialization Error Policies:** To give users explicit control over what happens when an incoming message cannot be deserialized by a Pydantic model. You will be able to configure whether a serialization failure results in an automatic `ack`, `nack`, or if the raw message should be shunted directly to a Dead-Letter Topic. This will only be possible when we implement the deserialization via annotated types on function handlers (like you do with FastAPI request schema).
 
