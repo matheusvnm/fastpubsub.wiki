@@ -1,4 +1,4 @@
-# What is Google PubSub
+## What is Google PubSub
 
 Google Cloud Pub/Sub is a fully-managed, real-time messaging service designed for asynchronous communication between independent applications. Its primary function is to **decouple** services that produce events, known as **Publishers**, from the services that process them, called **Subscribers**. This separation creates a robust and scalable architecture where producers can send data without any knowledge of who will receive it or when it will be processed, enabling high-throughput and reliable event-driven systems.
 
@@ -10,7 +10,7 @@ To handle messages that consistently fail to be processed, a subscription can be
 
 ---
 
-# Pub/Sub Communication Patterns
+## Pub/Sub Communication Patterns
 
 The architecture of topics and subscriptions in Pub/Sub enables highly flexible communication patterns. When designing your system, you'll likely use one of the following strategies:
 
@@ -24,7 +24,7 @@ For a more detailed exploration of these concepts and other fundamentals, refer 
 
 ---
 
-# Subscription Delivery Types
+## Subscription Delivery Types
 
 A key part of a subscriber's design is choosing *how* it receives messages. Pub/Sub offers three distinct delivery methods to suit different application needs.
 
@@ -35,7 +35,7 @@ With **push** delivery, Pub/Sub initiates contact and sends messages to your sub
 * **When to use it:** This method is perfect for serverless applications or REST APIs (like your FastAPI app) that are already designed to receive webhooks. It simplifies the subscriber logic since you don't need to implement a polling mechanism.
 * **Pitfalls:** This model's primary challenge lies in its requirement for a accessible HTTPS endpoint. This introduces significant security (if its public) or networking complexity (if its private), as the application should implement some authentication logic to validate incoming request tokens. Furthermore, the subscriber has no control over the delivery rate, making it vulnerable to the "thundering herd" problem, where a sudden burst of messages can overwhelm the endpoint's capacity.
 
-## Pull Delivery
+### Pull Delivery
 
 The pull delivery strategy can be implemented using two different variations a (synchronous and asynchronous) as follows:
 
@@ -53,7 +53,7 @@ The pull delivery strategy can be implemented using two different variations a (
 
 ---
 
-# Pub/Sub vs. Kafka: The Parallelism Model
+## Pub/Sub vs. Kafka: The Parallelism Model
 
 The way Pub/Sub handles parallelism is a significant differentiator when compared to technologies like Apache Kafka.
 
@@ -63,7 +63,7 @@ Kafka's parallelism is fundamentally based on **partitions**. A Kafka topic is d
 In contrast, Pub/Sub employs a more dynamic and elastic model of **per-message parallelism**. It abstracts the concept of partitions away from the user, instead load-balancing individual messages across all available subscriber clients connected to a single subscription. This allows for massive, fine-grained scaling without manual intervention. You can have thousands of subscriber clients pulling from the same subscription, and Pub/Sub will automatically and efficiently distribute the workload among them. This makes scaling your consumer fleet up or down a much simpler and more fluid process, perfectly aligning with the dynamic nature of cloud-native applications.
 
 
-# Recap
+## Recap
 
 In this document, we've explored the fundamentals of Google Cloud Pub/Sub. Here are the key points to remember:
 
