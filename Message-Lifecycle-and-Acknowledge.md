@@ -64,7 +64,7 @@ async def handle_events(message: Message):
 For temporary, recoverable errors (e.g., a database is temporarily unavailable, a downstream API times out), you want Pub/Sub to redeliver the message later. The `Retry` exception makes this intent clear. By default FastPubSub will configure you subscription to make a [Exponential Backoff Retry](https://cloud.google.com/pubsub/docs/subscription-retry-policy) so there is no risk of flooding you consumer in a loop of temporarily failed messages.
 
 * **What it does:** Raising Retry tells the broker to `nack()` the message. Google Pub/Sub will hold the message and attempt to redeliver it after a backoff period.
-* **When to use it** Use this for any transient error where you expect a future attempt to succeed.
+* **When to use it:** Use this for any transient error where you expect a future attempt to succeed.
 
 ```python3
 from fastpubsub.exceptions import Retry
@@ -94,10 +94,17 @@ Any exception that is not `Drop` or `Retry` is considered an unhandled, unexpect
 
 The framework is actively developed with the following features planned for future releases:
 
-* **FastAPI-Style Exception Handlers:** To allow for global, reusable error handling logic. Instead of writing `try...except` blocks in every handler, you will be able to register a global handler for specific exceptions (e.g., a DatabaseConnectionErrorHandler) that can apply custom logic and decide whether to `ack` or `nack`.
+* **FastAPI-Style Exception Handlers:** To allow for global, reusable error handling logic. Instead of writing `try...except` blocks in every handler, you will be able to register a global handler for specific exceptions (e.g., a database connection timeout handler) that can apply custom logic and decide whether to `ack` or `nack`.
 
-* **Configurable Acknowledge Policies:** To provide more control over the acknowledgment automatically. This will include policies like "ack on receive" or "ack on error" which would be useful for fire-and-forget tasks where the processing itself is allowed to fail without causing a message redelivery.
+* **Configurable Acknowledge Policies:** To provide more control over the acknowledgment automatically. We will include policies like "ack on receive" which would be useful for fire-and-forget tasks where the processing itself is allowed to fail without causing a message redelivery.
 
 * **Serialization Error Policies:** To give users explicit control over what happens when an incoming message cannot be deserialized by a Pydantic model. You will be able to configure whether a serialization failure results in an automatic `ack`, `nack`, or if the raw message should be shunted directly to a Dead-Letter Topic. This will only be possible when we implement the deserialization via annotated types on function handlers (like you do with FastAPI request schema).
 
 ## Recap
+
+* Lifecycle is a Pipeline: Every message is polled, deserialized, and passed through a middleware chain before reaching your handler.
+* **Success means** `ack`**:**` A handler that completes without error will always result in the message being acknowledged.
+* **You Have Control Over Errors:**
+  * `raise Drop()` to permanently discard a message (`ack`).
+  * `raise Retry()` to explicitly ask for a redelivery (`nack`).
+  * Any other exception is treated as an unexpected failure and results in a `nack `to ensure the message is not lost.
