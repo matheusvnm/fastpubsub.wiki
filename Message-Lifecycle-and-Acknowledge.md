@@ -103,7 +103,7 @@ The framework is actively developed with the following features planned for futu
 ## Recap
 
 * **Lifecycle is a Pipeline:** Every message is polled, deserialized, and passed through a middleware chain before reaching your handler.
-* **Success means** `ack`**:**` A handler that completes without error will always result in the message being acknowledged.
+* **Success means** `ack`**:** A handler that completes without error will always result in the message being acknowledged.
 * **You Have Control Over Errors:**
   * `raise Drop()` to permanently discard a message (`ack`).
   * `raise Retry()` to explicitly ask for a redelivery (`nack`).
