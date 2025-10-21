@@ -14,7 +14,7 @@ Using routers provides several key architectural benefits:
 
 
 ## Core Concepts: Prefix and Aliasing
-The key to understanding routers is the prefix. When you create a router, you give it a string prefix that will be prepended to the `alias` and the `subscription_name` of every subscriber defined within it. The final alias, used by the CLI, is constructed as prefix.alias.
+The key to understanding routers is the prefix. When you create a router, you give it a string prefix that will be prepended to the `alias` and the `subscription_name` of every subscriber defined within it. The final alias, used by the CLI, is constructed as `prefix.alias`.
 
 **Example:**
 
