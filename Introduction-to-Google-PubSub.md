@@ -1,4 +1,4 @@
-## What is Google PubSub
+# What is Google PubSub
 
 Google Cloud Pub/Sub is a fully-managed, real-time messaging service designed for asynchronous communication between independent applications. Its primary function is to **decouple** services that produce events, known as **Publishers**, from the services that process them, called **Subscribers**. This separation creates a robust and scalable architecture where producers can send data without any knowledge of who will receive it or when it will be processed, enabling high-throughput and reliable event-driven systems.
 
