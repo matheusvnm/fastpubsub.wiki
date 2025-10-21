@@ -130,10 +130,92 @@ fastpubsub run my_app.main:app -s users.created -s posts.published
 After running the command, you will see logs indicating that the correct handlers are processing their messages, demonstrating that the modular structure is working.
 
 
-## How to Use Represent a Complex Router Hierarchy
+## Nested Routers: Building a Hierarchy
 
-TODO:
+For very large applications, you can take organization a step further by **nesting routers**. This allows you to create a deep, tree-like hierarchy that mirrors your project's complex domains. A parent router can include multiple child routers, just like the main broker.
 
+When you nest a router, their `prefix` strings are **stacked** (concatenated with a dot). This creates a unique, fully-qualified path for all child subscribers.
+
+
+Let's look at an example for a large financial application with a `core` router that includes `banking` and `finance` sub-domains.
+
+```python3
+from fastpubsub import FastPubSub, PubSubBroker, PubSubRouter, Message
+from fastpubsub.logger import logger
+
+# --- Level 2: Sub-domain routers ---
+banking_router = PubSubRouter(prefix="banking")
+finance_router = PubSubRouter(prefix="finance")
+
+# --- Level 1: Main domain router ---
+core_router = PubSubRouter(prefix="core")
+# Nest the sub-domain routers into the parent router
+core_router.include_router(banking_router)
+core_router.include_router(finance_router)
+
+
+# A subscriber on the parent router
+@core_router.subscriber(
+    alias="core_handler",
+    topic_name="one_topic",
+    subscription_name="one_sub",
+)
+async def handle_message_core(message: Message):
+    logger.info(f"CORE handler received: {message}")
+
+# A subscriber on the 'banking' nested router
+@banking_router.subscriber(
+    alias="banking_handler",
+    topic_name="one_topic",
+    subscription_name="one_sub_banking",
+)
+async def handle_message_banking(message: Message):
+    logger.info(f"BANKING handler received: {message}")
+
+# A subscriber on the 'finance' nested router
+@finance_router.subscriber(
+    alias="finance_handler",
+    topic_name="one_topic",
+    subscription_name="one_sub_finance",
+)
+async def handle_message_finance(message: Message):
+    logger.info(f"FINANCE handler received: {message}")
+
+
+# --- Application Setup ---
+broker = PubSubBroker(project_id="fastpubsub-pubsub-local")
+# Include the single top-level router
+broker.include_router(core_router)
+
+app = FastPubSub(broker)
+```
+
+**Result: Stacked Aliases**
+
+When this application runs, the broker will register the following subscribers, demonstrating how the prefixes are stacked:
+
+* `handle_message_core`:
+  * **Prefixes:** **core**
+  * **Final Alias:** `core.core_handler`
+
+* `handle_message_banking`:
+  * **Prefixes:** `core` (from `core_router`) + `banking` (from `banking_router`)
+  * **Final Alias:** `core.banking.banking_handler`
+
+* `handle_message_finance:`
+   * **Prefixes:** `core` (from `core_router`) + `finance` (from `finance_router`)
+   * **Final Alias:** `core.finance.finance_handler`
+
+
+This aliasing system allows for powerful, granular control from the CLI:
+
+```python3
+# Run only the specific finance handler
+fastpubsub run main:app -s core.finance.finance_handler
+
+# Run both the core handler and the banking handler
+fastpubsub run main:app -s core.core_handler -s core.banking.banking_handler
+```
 
 ## Recap
 
