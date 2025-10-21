@@ -22,7 +22,7 @@ The key to understanding routers is the prefix. When you create a router, you gi
 * With a subscriber defined as `@users_router.subscriber(alias="new-user", subscription_name="new-accounts", ...)`
 * Will result in the final, fully-qualified alias and subscription name: `users.new-user` and `users.new-accounts`).
 
-### How to Use Routers
+## How to Use Routers
 
 Using routers is a simple, three-step process: create, define, and include.
 
@@ -111,56 +111,6 @@ async def test_publish():
     # Routers can also publish messages
     await users_router.publish("users-topic", data={"username": "Yugi"})
     await posts_router.publish("posts-topic", data={"title": "My New Post"})
-```
-
-
-## How to Use FastPubSub Routers
-
-The **FastPubSub** routers can be used to organize your subscribers and publishers. 
-You can create a hierarchy of routers by including routers in other routers and them to the brokers.
-
-Here's an example of how to create a router hierarchy for a project id named `fastpubsub-pubsub-local`:
-
-```python
-# basic.py
-
-from fastpubsub import PubSubBroker, PubSubRouter, Message
-from fastpubsub.logger import logger
-
-users_router = PubSubRouter(prefix="users")
-posts_router = PubSubRouter(prefix="posts")
-
-@users_router.subscriber(
-    alias="users-subscriber",
-    topic_name="users-topic",
-    subscription_name="users-subscription",
-)
-async def handle_user_message(message: Message):
-    logger.info(f"We received the message {message.id} for user handler")
-
-@posts_router.subscriber(
-    alias="posts-subscriber",
-    topic_name="posts-topic",
-    subscription_name="posts-subscription",
-)
-async def handle_post_message(message: Message):
-    logger.info(f"We received the message {message.id} for post handler")
-
-broker = PubSubBroker("fastpubsub-pubsub-local")
-
-# We include the routers as part of the broker organization
-broker.include_router(users_router)
-broker.include_router(posts_router)
-
-app = FastPubSub(broker)
-
-@app.after_startup
-async def publish_user_message():
-    await users_router.publish("users-topic", data={"username": "YuGiOh"})
-
-@app.after_startup
-async def publish_post_message():
-    await posts_router.publish("posts-topic", data={"message": "Hi! This is YuGiOh Post!"})
 ```
 
 You can now run subscribers from specific routers using their fully-qualified alias (`prefix.alias`) with the `-s` flag.
