@@ -1,4 +1,4 @@
-## How the Message Lifecycle Works on FastPubSub
+# FastPubSub Message Lifecycle
 
 In FastPubSub, every message goes through a well-defined, robust lifecycle from the moment it's received until it's acknowledged. This process is designed to be automatic and safe, with clear points for you to hook in your logic. The message journey follows the path described below:
 
