@@ -31,7 +31,8 @@ Using routers is a simple, three-step process: create, define, and include.
 3. **Include the Router:** In your main application file, import the router instance and include it in your central broker using `broker.include_router()`.
 
 
-Example: A Multi-File Application
+**Example: A Multi-File Application**
+
 Let's structure a simple application with two domains, `users` and `posts`, for project id named `fastpubsub-pubsub-local`: 
 
 
