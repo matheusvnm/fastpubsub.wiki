@@ -38,7 +38,7 @@ While the list of options is extensive, you only need to provide the essentials:
 
 The parameters in the decorator can be grouped into three categories that define how your subscriber behaves.
 
-## The Lifecycle Control Policies
+### The Lifecycle Control Policies
 
 These settings manage the existence of the Pub/Sub resources on Google Cloud when your application starts.
 
