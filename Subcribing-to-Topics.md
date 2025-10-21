@@ -146,7 +146,7 @@ A push subscription sends messages via an HTTP POST request to a webhook endpoin
 from fastpubsub import FastPubSub, PubSubBroker, PushMessage
 from fastpubsub.logger import logger
 
-broker = PubSubBroker()
+broker = PubSubBroker("your-project-id")
 app = FastPubSub(broker)
 
 # This endpoint receives messages from a Google Cloud Push Subscription
