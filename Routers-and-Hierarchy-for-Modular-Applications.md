@@ -1,4 +1,4 @@
-# FastPubSub Routers
+## FastPubSub Routers
 
 Routers are a powerful feature that allows you to divide your application into smaller, more manageable pieces. They are especially useful for large applications with many subscribers and publishers, allowing you to organize your code by domain and to avoid naming conflicts.
 
@@ -45,6 +45,7 @@ async def handle_post_message(message: Message):
 
 broker = PubSubBroker("fastpubsub-pubsub-local")
 
+# We include the routers as part of the broker organization
 broker.include_router(users_router)
 broker.include_router(posts_router)
 
@@ -59,12 +60,16 @@ async def publish_post_message():
     await posts_router.publish("posts-topic", data={"message": "Hi! This is YuGiOh Post!"})
 ```
 
+Now you can use the created routers on the CLI by their `prefix.alias` in the `-s` flag or just running all the subscriber without the selection (`-s`) flag.
+
 ```shell
 # Assuming that we are using the local pubsub emulator locally on port 8085
 export PUBSUB_EMULATOR_HOST=localhost:8085
 
 fastpubsub run basic:app -s users.users-subscriber,posts.posts-subscriber
 ```
+
+After running the command, you should see the following output:
 
 ```shell
 2025-10-21 08:44:48,332 | INFO     | 16918:134010093586240 | runner:run:55 | FastPubSub app starting...
@@ -79,75 +84,16 @@ fastpubsub run basic:app -s users.users-subscriber,posts.posts-subscriber
 
 ```
 
+--- Some things to notice: 
 
 
-In this example, the `users-subscriber` will have the alias `users.users-subscriber` and the subscription name `users.users-subscription`.
+1. In this example, the `users-subscriber` will have the alias `users.users-subscriber` and the subscription name `users.users-subscription`.
 The `posts-subscriber` will have the alias `posts.posts-subscriber` and the subscription name `posts.posts-subscription`.
+2. The routers have pretty much almost every function the broker has meaning that you can publish messages, create publishers and create subscricption consumers the same way you would do with a broker. Think in PubSubRouters as small pieces of a broker (like a lego).
 
 
 
-## Nested routers
 
-You can also nest routers to create a tree-like hierarchy.
-This is useful for organizing your application into even smaller pieces.
-
-Here's an example of how to nest routers:
-
-```python
-from fastpubsub import FastPubSub PubSubBroker, PubSubRouter, Message
-
-banking_router = PubSubRouter(prefix="banking")
-finance_router = PubSubRouter(prefix="finance")
-
-core_router = PubSubRouter(prefix="core")
-core_router.include_router(banking_router)
-core_router.include_router(finance_router)
+## Recap
 
 
-@core_router.subscriber(
-    alias="core_handler",
-    topic_name="one_topic",
-    subscription_name="one_sub",
-)
-async def handle_message_core(message: Message):
-    print(message)
-
-
-@banking_router.subscriber(
-    alias="banking_handler",
-    topic_name="one_topic",
-    subscription_name="one_sub_banking",
-)
-async def handle_message_banking(message: Message):
-    print(message)
-
-
-@finance_router.subscriber(
-    alias="finance_handler",
-    topic_name="one_topic",
-    subscription_name="one_sub_finance",
-)
-async def handle_message_finance(message: Message):
-    print(message)
-
-
-
-broker = PubSubBroker(project_id="your-project-id")
-broker.include_router(core_router)
-
-app = FastPubSub(broker)
-
-
-```
-
-In this example, the aliases and subscription names would be:
-
-- `handle_message_core`:
-  - alias: `core.core_handler`
-  - subscription name: `core.one_sub`
-- `handle_message_banking`:
-  - alias: `core.banking.banking_handler`
-  - subscription name: `core.banking.one_sub_banking`
-- `handle_message_finance`:
-  - alias: `core.finance.finance_handler`
-  - subscription name: `core.finance.one_sub_finance`
