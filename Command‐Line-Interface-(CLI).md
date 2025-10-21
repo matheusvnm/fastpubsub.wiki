@@ -1,8 +1,8 @@
-## FastPubSub Command-Line Interface (CLI)
+# FastPubSub Command-Line Interface (CLI)
 
 The `fastpubsub` CLI is a powerful, production-ready tool for running and managing your fastpubsub applications. Built with [Typer](https://github.com/fastapi/typer) and powered by [Uvicorn](https://github.com/Kludex/uvicorn), it provides a seamless experience for both local development and production deployments. Its main purpose is to launch your application, start your subscriber workers, and serve the integrated FastAPI web server.
 
-### How It Works
+## How It Works
 
 The CLI acts as an orchestrator for your application. When you execute the run command, the following happens:
 
