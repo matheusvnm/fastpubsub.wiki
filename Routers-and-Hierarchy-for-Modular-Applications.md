@@ -215,6 +215,9 @@ When this application runs, the broker will register the following subscribers, 
 This aliasing system allows for powerful, granular control from the CLI:
 
 ```python3
+# Set up your environment (e.g., for the local emulator)
+export PUBSUB_EMULATOR_HOST=localhost:8085
+
 # Run only the specific finance handler
 fastpubsub run main:app -s core.finance.finance_handler
 
