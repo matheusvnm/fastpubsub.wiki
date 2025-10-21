@@ -1,9 +1,9 @@
-## What is a Subscriber in FastPubSub
+# What is a Subscriber in FastPubSub
 
 A **subscriber** is a consumer of messages with a message handler that is attached to **subscription**. A **subscription** is a named resource that represents a stream of messages from a single, specific topic. Your application consumes messages by listening to a subscription. In **FastPubSub**, this is managed elegantly through its *asyncio-native* broker. In other words, **FastPubSub** manages your "subscribers" that are attached to the PubSub Service subscriptions.
 
 
-### How to Define a Subscriber
+## How to Define a Subscriber
 
 The primary way to define a subscriber in FastPubSub is with the `@broker.subscriber` decorator. This powerful decorator registers an `async` function as a message handler for a specific topic, automatically managing the connection, message fetching, and acknowledgment lifecycle for you.
 
@@ -38,7 +38,7 @@ While the list of options is extensive, you only need to provide the essentials:
 
 The parameters in the decorator can be grouped into three categories that define how your subscriber behaves.
 
-### The Lifecycle Control Policies
+## The Lifecycle Control Policies
 
 These settings manage the existence of the Pub/Sub resources on Google Cloud when your application starts.
 
