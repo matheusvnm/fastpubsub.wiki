@@ -161,7 +161,7 @@ core_router.include_router(finance_router)
     subscription_name="one_sub",
 )
 async def handle_message_core(message: Message):
-    logger.info(f"CORE handler received: {message}")
+    logger.info(f"CORE handler received message {message.id}")
 
 # A subscriber on the 'banking' nested router
 @banking_router.subscriber(
@@ -170,7 +170,7 @@ async def handle_message_core(message: Message):
     subscription_name="one_sub_banking",
 )
 async def handle_message_banking(message: Message):
-    logger.info(f"BANKING handler received: {message}")
+    logger.info(f"BANKING handler received message {message.id}")
 
 # A subscriber on the 'finance' nested router
 @finance_router.subscriber(
@@ -179,7 +179,7 @@ async def handle_message_banking(message: Message):
     subscription_name="one_sub_finance",
 )
 async def handle_message_finance(message: Message):
-    logger.info(f"FINANCE handler received: {message}")
+    logger.info(f"FINANCE handler received message {message.id}")
 
 
 # --- Application Setup ---
@@ -188,6 +188,11 @@ broker = PubSubBroker(project_id="fastpubsub-pubsub-local")
 broker.include_router(core_router)
 
 app = FastPubSub(broker)
+
+@app.after_startup
+async def test_publish():
+    # You can use any router to publish to any topic!
+    await core_router.publish("one_topic", data=b"I'm a message")
 ```
 
 **Result: Stacked Aliases**
