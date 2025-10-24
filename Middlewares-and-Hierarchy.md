@@ -12,7 +12,7 @@ This model is perfect for tasks that need to happen before and after your main l
 4. Automatically adding a trace ID to outgoing attributes.
 5. Implement a global error handling by wrapping all handlers in a universal `try...except` block.
 
-# Create a Middleware
+# Creating a Middleware
 
 The middlewares in FastPubSub are very granular and can be applied in different levels. Specifically, three different levels are possible: Broker-level, Router-level and Subscriber-level/Publisher-level giving the developer a high level of control of the middleware scope. To create a middleware, you create a class that inherits from `BaseMiddleware` and implement one or both of the following methods:
 
@@ -71,7 +71,7 @@ class FullLoggingMiddleware(BaseMiddleware):
 
 
 
-# Use a Middleware
+# Using a Middleware
 
 ## Broker Level (Global)
 
