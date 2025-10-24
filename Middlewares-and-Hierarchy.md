@@ -12,9 +12,9 @@ This model is perfect for tasks that need to happen before and after your main l
 4. Automatically adding a trace ID to outgoing attributes.
 5. Implement a global error handling by wrapping all handlers in a universal `try...except` block.
 
-# Creating a Middleware
+## Creating a Middleware
 
-The middlewares in FastPubSub are very granular and can be applied at different levels. Specifically, three different levels are possible: Broker-level, Router-level and Subscriber-level/Publisher-leve, giving the developer a high level of control over the scope. 
+The middlewares in FastPubSub are very granular and can be applied at different levels. Specifically, three different levels are possible: Broker-level, Router-level and Subscriber/Publisher-level, giving the developer a high level of control over the middleware scope. 
 
 To create a middleware, you create a class that inherits from `BaseMiddleware` and implement one or both of the following methods:
 
@@ -23,16 +23,20 @@ To create a middleware, you create a class that inherits from `BaseMiddleware` a
 
 You must call the `await super().on_message(...)` or `await super().on_publish(...)` method to pass control to the next middleware in the chain (or to the handler/publisher itself). In case you don't do that, FastPubSub will break the **Chain of Responsibility** and then the application will fail.
 
-Here's an example of a middleware that logs both incoming and outgoing events:
+It is important to understand that FastPubSub middlewares are not the same as FastAPI/Starlette middlewares. FastPubSub is a FastAPI application, so both middleware systems can coexist, but they are not interchangeable.
+
+* **FastAPI Middlewares:** Intercept HTTP requests and use an `async def __call__(self, request: Request, call_next)` signature.
+* **FastPubSub Middlewares:** Intercept Pub/Sub messages and use an `async def on_message(self, message: Message)` signature.
+
+You cannot use a FastAPI middleware to intercept Pub/Sub messages, or vice-versa. 
+
+Said that, here's an example of a FastPubSub middleware that logs both incoming and outgoing events:
 
 
 ```python
 import time
-from fastpubsub import FastPubSub, PubSubBroker, Message, BaseMiddleware
+from fastpubsub import Message, BaseMiddleware
 from fastpubsub.logger import logger
-
-broker = PubSubBroker("your-project-id")
-app = FastPubSub(broker)
 
 class FullLoggingMiddleware(BaseMiddleware):
     
