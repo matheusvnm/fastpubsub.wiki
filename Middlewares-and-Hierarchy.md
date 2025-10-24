@@ -120,9 +120,9 @@ async def handle_message(message: Message):
 app = FastPubSub(broker)
 ```
 
-## Router Level (Domain-Specific)
+## At Router Level
 
-Middlewares defined on a PubSubRouter will be applied to all subscribers and publishers defined within that router. The router has the exact same capabilities of the broker, which which includes the add of middlewares at constructor and `include_middleware()` function. Furthermore, the middlewares applied at the router will be applied to all its router childrens (an their subscribers/publishers). If do not know what its a router and a router hierarchy, please check the [Routers and Hierarchy for Modular Applications](https://github.com/matheusvnm/fastpubsub/wiki/Routers-and-Hierarchy-for-Modular-Applications) page. We can define a router middleware as follows:
+Middlewares defined on a PubSubRouter will be applied to all subscribers and publishers defined within that router. The router has the exact same capabilities of the broker, which includes the addition of middlewares at constructor and `include_middleware()` function. Furthermore, the middlewares applied at the router will be applied to all its router childrens (an their subscribers/publishers). If do not know what its a router and a router hierarchy, please check the [Routers and Hierarchy for Modular Applications](https://github.com/matheusvnm/fastpubsub/wiki/Routers-and-Hierarchy-for-Modular-Applications) page. We can define a router middleware as follows:
 
 
 ```python
@@ -138,7 +138,7 @@ users_router = PubSubRouter(
 ```
 
 
-3. Subscriber/Publisher Level (Specific)
+## At Subscriber and Publisher Level
 
 You can apply middlewares to a single subscriber or a single publisher instance.
 
