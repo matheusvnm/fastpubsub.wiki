@@ -14,7 +14,9 @@ This model is perfect for tasks that need to happen before and after your main l
 
 # Creating a Middleware
 
-The middlewares in FastPubSub are very granular and can be applied at different levels. Specifically, three different levels are possible: Broker-level, Router-level and Subscriber-level/Publisher-leve, giving the developer a high level of control over the scope. To create a middleware, you create a class that inherits from `BaseMiddleware` and implement one or both of the following methods:
+The middlewares in FastPubSub are very granular and can be applied at different levels. Specifically, three different levels are possible: Broker-level, Router-level and Subscriber-level/Publisher-leve, giving the developer a high level of control over the scope. 
+
+To create a middleware, you create a class that inherits from `BaseMiddleware` and implement one or both of the following methods:
 
 1. `async def on_message(self, message: Message): `Intercepts incoming messages for subscribers.
 2. `async def on_publish(self, data: bytes, ordering_key: str, attributes: dict[str, str] | None): `Intercepts outgoing messages from publishers.
