@@ -220,7 +220,7 @@ graph TD
 * **Dual Function:** Middlewares can intercept incoming messages via `on_message` (for subscribers) and outgoing messages via `on_publish` (for publishers).
 * **How to Create:** Inherit from `BaseMiddleware` and implement `on_message` and/or `on_publish`.
 * **The** `super()` **call:** You must call `await super().on_message(...)` or `await super().on_publish(...)` to pass control to the next item in the chain.
-* **Multiple Ways to Apply:** Middlewares can be applied globally at the Broker (via constructor or `include_middleware`), at the domain level on a Router, or to a single Subscriber/Publisher.
+* **Multiple Ways to Apply:** Middlewares can be applied globally at the Broker, at the domain level on a Router, or to a single Subscriber/Publisher.
 * **Execution Order:** The hierarchy is stacked and reversed.
   * **Incoming:** `Broker` -> `Router` -> `Subscriber` -> `Handler`
   * **Outgoing:** `Publisher` -> `Router`-> `Broker` -> `Pub/Sub`
