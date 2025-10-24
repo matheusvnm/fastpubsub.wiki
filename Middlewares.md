@@ -12,7 +12,7 @@ This model is perfect for tasks that need to happen before and after your main l
 4. Automatically adding a trace ID to outgoing attributes.
 5. Implement a global error handling by wrapping all handlers in a universal `try...except` block.
 
-## Creating a Middleware
+## Creating Middlewares
 
 The middlewares in FastPubSub are very granular and can be applied at different levels. Specifically, three different levels are possible: Broker-level, Router-level and Subscriber/Publisher-level, giving the developer a high level of control over the middleware scope. 
 
@@ -77,9 +77,9 @@ class FullLoggingMiddleware(BaseMiddleware):
 
 
 
-# Using a Middleware
+## Using Middlewares
 
-## Broker Level (Global)
+### Broker Level (Global)
 
 You can apply global middlewares in two ways: by passing them to the broker's constructor or by using the `broker.include_middleware()` method.
 
@@ -124,9 +124,11 @@ async def handle_message(message: Message):
 app = FastPubSub(broker)
 ```
 
-## At Router Level
+### At Router Level
 
-Middlewares defined on a PubSubRouter will be applied to all subscribers and publishers defined within that router. The router has the exact same capabilities of the broker, which includes the addition of middlewares at constructor and `include_middleware()` function. Furthermore, the middlewares applied at the router will be applied to all its router childrens (an their subscribers/publishers). If do not know what its a router and a router hierarchy, please check the [Routers and Hierarchy for Modular Applications](https://github.com/matheusvnm/fastpubsub/wiki/Routers-and-Hierarchy-for-Modular-Applications) page. We can define a router middleware as follows:
+Middlewares defined on a PubSubRouter will be applied to all subscribers and publishers defined within that router. The router has the exact same capabilities of the broker, which includes the addition of middlewares at constructor and `include_middleware()` function. Furthermore, the middlewares applied at the router will be applied to all its router childrens (an their subscribers/publishers). 
+
+If do not know what its a router and a router hierarchy, please check the [Routers and Hierarchy for Modular Applications](https://github.com/matheusvnm/fastpubsub/wiki/Routers-and-Hierarchy-for-Modular-Applications) page. We can define a router middleware as follows:
 
 
 ```python
@@ -142,7 +144,7 @@ users_router = PubSubRouter(
 ```
 
 
-## At Subscriber and Publisher Level
+### At Subscriber and Publisher Level
 
 You can apply middlewares to a single subscriber or a single publisher instance.
 
@@ -186,7 +188,7 @@ async def run_publish():
 ```
 
 
-## Middleware Hierarchy and Flow
+### Middleware Hierarchy and Flow
 
 The key concept to remember is that the execution order for incoming and outgoing messages. The middlewares are executed in a "stack" or "onion" model. The order of execution is hierarchical and reversed depending on the message direction. The diagram below shows how this would happen for each direction:
 
