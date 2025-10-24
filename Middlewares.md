@@ -216,7 +216,7 @@ graph TD
 
 # Recap
 
-* **Purpose:** Middlewares are used to implement cross-cutting concerns (like logging, auth, metrics) that apply to multiple subscribers.
+* **Purpose:** Middlewares are used to implement cross-cutting concerns (like logging, auth, metrics) that apply to multiple subscribers and publishers.
 * **Dual Function:** Middlewares can intercept incoming messages via `on_message` (for subscribers) and outgoing messages via `on_publish` (for publishers).
 * **How to Create:** Inherit from `BaseMiddleware` and implement `on_message` and/or `on_publish`.
 * **The** `super()` **call:** You must call `await super().on_message(...)` or `await super().on_publish(...)` to pass control to the next item in the chain.
