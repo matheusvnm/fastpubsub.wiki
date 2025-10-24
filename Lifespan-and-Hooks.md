@@ -119,8 +119,6 @@ from contextlib import asynccontextmanager
 import httpx
 from fastpubsub import FastPubSub, PubSubBroker
 
-# --- 1. Define the Custom Lifespan ---
-# This manages "global" resources for the entire application.
 @asynccontextmanager
 async def global_lifespan(app: FastPubSub):
     print("GLOBAL LIFESPAN: Starting up...")
@@ -128,26 +126,19 @@ async def global_lifespan(app: FastPubSub):
     async with httpx.AsyncClient() as client:
         app.state.http_client = client
         print("GLOBAL LIFESPAN: HTTP client created.")
-        
-        # --- This is where FastPubSub's entire lifecycle runs ---
         yield
-        # --- FastPubSub's lifecycle is now finished ---
         
     print("GLOBAL LIFESPAN: HTTP client closed.")
     print("GLOBAL LIFESPAN: Shutting down...")
 
-# --- 2. Create the App and Pass the Lifespan ---
 broker = PubSubBroker("your_project_id")
 app = FastPubSub(broker, lifespan=global_lifespan)
 
-# --- 3. Define FastPubSub's Hooks ---
-# These hooks run *inside* the 'yield' block of the global_lifespan.
 
 @app.on_startup
 async def on_startup_hook():
     # This runs *after* the http_client is created.
     print("  FastPubSub Hook: @app.on_startup")
-    # We can now use the client to register with a service registry.
     try:
         await app.state.http_client.post("http://service-registry/register")
         print("  FastPubSub Hook: Registered with service registry.")
