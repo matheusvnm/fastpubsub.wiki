@@ -4,7 +4,13 @@ FastPubSub's middleware system is a powerful feature that allows you to intercep
 
 Middlewares are a "stack" of code that every event passes through. You can think of them as layers of an onion: for **incoming messages**, an event starts at the outermost layer and travels inwards, passing through each middleware until it reaches the core (your subscriber handler). Conversely, for outgoing events, the process starts at the core (your code) and travels outwards through the stack before being sent to Pub/Sub.
 
-This model is perfect for tasks that need to happen before and after your main logic. Common use cases include adding rich, contextual logging for every message, measuring processing time with metrics & tracing, and performing authentication by validating a token on incoming messages. You can also use them for data injection, such as automatically adding a trace ID to outgoing attributes, or implementing global error handling by wrapping all handlers in a universal `try...except` block.
+This model is perfect for tasks that need to happen before and after your main logic. Common use cases include:
+
+1. Adding rich, contextual logging for every message.
+2. Measuring processing time with metrics & tracing. 
+3. Performing authentication by validating a token on incoming messages. 
+4. Automatically adding a trace ID to outgoing attributes.
+5. Implement a global error handling by wrapping all handlers in a universal `try...except` block.
 
 # Create a Middleware
 
