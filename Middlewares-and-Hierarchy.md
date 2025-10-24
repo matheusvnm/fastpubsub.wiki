@@ -1,6 +1,6 @@
 # FastPubSub Middlewares
 
-FastPubSub's middleware system is a powerful feature that allows you to intercept and process incoming messages (`on_message`) before they reach your handler, as well as outgoing messages (`on_publish`) before they are sent. They are inspired by FastAPI's middleware and allow you to implement cross-cutting concerns without cluttering your business logic.
+FastPubSub's middleware system is a powerful feature that allows you to intercept and process incoming messages before they reach your handler, as well as outgoing messages before they are sent. They are inspired by FastAPI's middleware and allow you to implement cross-cutting concerns without cluttering your business logic.
 
 Middlewares are a "stack" of code that every event passes through. You can think of them as layers of an onion: for **incoming messages**, an event starts at the outermost layer and travels inwards, passing through each middleware until it reaches the core (your subscriber handler). Conversely, for outgoing events, the process starts at the core (your code) and travels outwards through the stack before being sent to Pub/Sub.
 
