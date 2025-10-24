@@ -19,7 +19,7 @@ This hook runs after the application process has started but before the `broker.
 import asyncpg
 from fastpubsub import FastPubSub, PubSubBroker
 
-broker = PubSubBroker()
+broker = PubSubBroker("your_project_id")
 app = FastPubSub(broker)
 
 @app.on_startup
@@ -137,7 +137,7 @@ async def global_lifespan(app: FastPubSub):
     print("GLOBAL LIFESPAN: Shutting down...")
 
 # --- 2. Create the App and Pass the Lifespan ---
-broker = PubSubBroker()
+broker = PubSubBroker("your_project_id")
 app = FastPubSub(broker, lifespan=global_lifespan)
 
 # --- 3. Define FastPubSub's Hooks ---
