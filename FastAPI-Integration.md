@@ -1,4 +1,4 @@
-# FastAPI and FastPubSub
+# FastPubSub is FastAPI
 
 The most important concept to understand is that the FastPubSub object is a FastAPI application. It inherits directly from `fastapi.FastAPI`, which means you get all the features of a modern web framework right out of the box.
 
@@ -67,6 +67,7 @@ def submit_data_sync(data: MyData):
 ```
 ---
 
+
 ## Boundaries: FastAPI vs. FastPubSub
 
 This hybrid design means that two different systems (FastAPI for HTTP, FastPubSub for Pub/Sub) are running in parallel. It is crucial to understand their boundaries.
@@ -89,6 +90,22 @@ FastAPI's powerful Dependency Injection system (using `Depends`) is an HTTP-only
 
 * It does not apply to `@broker.subscriber` handlers. The message-handling system does not use FastAPI's DI, so you cannot inject dependencies into your consumer functions this way.
 
+## Customizing Health Check Endpoints
+
+By default, FastPubSub automatically adds two HTTP endpoints that you can use for liveness and readiness probes in containerized environments (like Kubernetes):
+
+* `/consumers/alive:` Liveness probe.
+* `/consumers/ready:` Readiness probe.
+
+You just like other routers they will obey FastAPI's prefixes structure. It means that you can set a root_prefix for all routes which will include these ones. You can also customize the routes by passing arguments to the FastPubSub constructor:
+
+```
+app = FastPubSub(
+    broker,
+    liveness_path="/healthz",
+    readiness_path="/readyz",
+)
+```
 
 ## Current Limitations
 
