@@ -39,8 +39,9 @@ async def handle_task(message: Message):
     task = UserTask.model_validate_json(message.data)
     logger.info(f"Processing task for user {task.user_id}...")
 ```
+---
 
-## The Importance of Asyncio
+### The Importance of Asyncio
 
 The PubSubBroker is designed to be fully asynchronous. Methods like `broker.publish()` are async functions and must be `await`-ed.
 
@@ -68,11 +69,11 @@ def submit_data_sync(data: MyData):
 ---
 
 
-## Boundaries: FastAPI vs. FastPubSub
+### Boundaries: FastAPI vs. FastPubSub
 
 This hybrid design means that two different systems (FastAPI for HTTP, FastPubSub for Pub/Sub) are running in parallel. It is crucial to understand their boundaries.
 
-### Middlewares and Exception Handlers
+**Middlewares and Exception Handlers**
 
 The two systems have separate middleware and exception-handling pipelines.
 
@@ -82,7 +83,7 @@ The two systems have separate middleware and exception-handling pipelines.
 
 You **cannot** use a FastAPI middleware to intercept a Pub/Sub message, and you cannot use a FastPubSub middleware to intercept an HTTP request. Errors that happen inside a `@broker.subscriber` function will not be caught by FastAPI's `@app.exception_handler`.
 
-### Dependency Injection
+**Dependency Injection**
 
 FastAPI's powerful Dependency Injection system (using `Depends`) is an HTTP-only feature.
 
@@ -90,7 +91,9 @@ FastAPI's powerful Dependency Injection system (using `Depends`) is an HTTP-only
 
 * It does not apply to `@broker.subscriber` handlers. The message-handling system does not use FastAPI's DI, so you cannot inject dependencies into your consumer functions this way.
 
-## Customizing Health Check Endpoints
+---
+
+### Customizing Health Check Endpoints
 
 By default, FastPubSub automatically adds two HTTP endpoints that you can use for liveness and readiness probes in containerized environments (like Kubernetes):
 
@@ -99,22 +102,22 @@ By default, FastPubSub automatically adds two HTTP endpoints that you can use fo
 
 You just like other routers they will obey FastAPI's prefixes structure. It means that you can set a root_prefix for all routes which will include these ones. You can also customize the routes by passing arguments to the FastPubSub constructor:
 
-```
+```python
 app = FastPubSub(
     broker,
     liveness_path="/healthz",
     readiness_path="/readyz",
 )
 ```
+---
 
-## Current Limitations
+### Current Limitations
 
 There are two main limitations to be aware of in the current version:
 
 **API-Only Mode:** FastPubSub currently requires at least one **@broker.subscriber** to be defined to run. An "API-only" mode (where the application only serves HTTP endpoints) is planned but not yet supported. (Tracked in [GitHub Issue #13](https://github.com/matheusvnm/fastpubsub/issues/13)).
 
 **Handler Parameter Annotations:** The framework does not yet support FastAPI-style parameter annotations in subscriber handlers for validation of incoming messages. The only parameter supported is the `message: Message` object. This feature is planned for a future release. (Tracked in [GitHub Issue #14](https://github.com/matheusvnm/fastpubsub/issues/14)).
-
 
 # Recap
 
