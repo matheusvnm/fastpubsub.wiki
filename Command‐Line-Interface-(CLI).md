@@ -117,7 +117,7 @@ After that you simply has to pass the provider to the run command:
 fastpubsub run my_project.main:app --workers 4 --apm newrelic
 ```
 
-With this command `fastpubsub` will then automatically create a transaction for each message, linking it to upstream traces if context is provided in the message attributes. Also the framework will add the trace context to the message attribute to for other application to consume. This is specially usefull for linking different consumers on the same trace but different projects. 
+With this command `fastpubsub` will then automatically create a transaction for each message, linking it to upstream traces if context is provided in the message attributes. Also the framework will add the trace context to the message attribute for other application to consume downstream. This is specially useful for linking different consumers on the same trace but on different projects. 
 
 ### Under the Hood: Integration with Uvicorn
 
