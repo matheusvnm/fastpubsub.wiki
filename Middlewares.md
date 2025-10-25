@@ -18,8 +18,8 @@ The middlewares in FastPubSub are very granular and can be applied at different 
 
 To create a middleware, you create a class that inherits from `BaseMiddleware` and implement one or both of the following methods:
 
-1. `async def on_message(self, message: Message): `Intercepts incoming messages for subscribers.
-2. `async def on_publish(self, data: bytes, ordering_key: str, attributes: dict[str, str] | None): `Intercepts outgoing messages from publishers.
+1. `async def on_message(self, message: Message):` Intercepts incoming messages for subscribers.
+2. `async def on_publish(self, data: bytes, ordering_key: str, attributes: dict[str, str] | None):` Intercepts outgoing messages from publishers.
 
 You must call the `await super().on_message(...)` or `await super().on_publish(...)` method to pass control to the next middleware in the chain (or to the handler/publisher itself). In case you don't do that, FastPubSub will break the **Chain of Responsibility** and then the application will fail.
 
