@@ -111,7 +111,7 @@ app = FastPubSub(
 )
 ```
 
-### Current Limitations
+## Current Limitations
 
 There are two main limitations to be aware of in the current version:
 
