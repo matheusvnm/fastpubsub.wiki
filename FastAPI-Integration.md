@@ -99,8 +99,8 @@ FastAPI's powerful Dependency Injection system (using `Depends`) is an HTTP-only
 
 By default, FastPubSub automatically adds two HTTP endpoints that you can use for liveness and readiness probes in containerized environments (like Kubernetes):
 
-* `/consumers/alive:` Liveness probe.
-* `/consumers/ready:` Readiness probe.
+* `/consumers/alive`**:** Liveness probe.
+* `/consumers/ready`**:** Readiness probe.
 
 You just like other routers they will obey FastAPI's prefixes structure. It means that you can set a root_prefix for all routes which will include these ones. You can also customize the routes by passing arguments to the FastPubSub constructor:
 
