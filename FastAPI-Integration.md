@@ -41,7 +41,6 @@ async def handle_task(message: Message):
     task = UserTask.model_validate_json(message.data)
     logger.info(f"Processing task for user {task.user_id}...")
 ```
----
 
 ### The Importance of Asyncio
 
@@ -111,7 +110,6 @@ app = FastPubSub(
     readiness_path="/readyz",
 )
 ```
----
 
 ### Current Limitations
 
