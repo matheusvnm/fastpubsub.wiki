@@ -1,4 +1,4 @@
-# FastAPI Integration
+# FastAPI and FastPubSub
 
 The most important concept to understand is that the FastPubSub object is a FastAPI application. It inherits directly from `fastapi.FastAPI`, which means you get all the features of a modern web framework right out of the box.
 
