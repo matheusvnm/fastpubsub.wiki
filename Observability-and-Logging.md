@@ -123,9 +123,7 @@ This is what enables true end-to-end observability. A single request can now be 
 
 ### Log Correlation as a Side-Effect
 
-The framework automatically extracts the trace_id and span_id from the current trace (whether it's new or continued) and injects them into the logger's context.
-
-This means every log message is automatically tagged, linking your logs directly to your APM traces. When you view a slow trace in your APM platform, you can instantly find all the logs for that exact event.
+The framework automatically extracts the context from the current trace (whether it's new or continued) and injects them into the logger's context. This means every log message is automatically tagged, linking your logs directly to your APM traces. When you view a slow trace in your APM platform, you can instantly find all the logs for that exact event.
 
 **Output (JSON with New Relic enabled):**
 
