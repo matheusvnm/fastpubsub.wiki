@@ -11,7 +11,7 @@ from fastpubsub import FastPubSub, PubSubBroker, Message
 from fastpubsub.logger import logger
 from pydantic import BaseModel
 
-broker = PubSubBroker(project_id="my-gcp-project")
+broker = PubSubBroker(project_id="my-gcp-project-id")
 app = FastPubSub(broker)
 
 class UserTask(BaseModel):
@@ -30,7 +30,9 @@ async def create_task(task: UserTask):
 
 
 # 2. This is a standard FastPubSub subscriber
-@broker.subscriber(topic_name="in_topic")
+@broker.subscriber(alias="some_alias", 
+                   topic_name="in_topic",
+                   subscription_name="some_sub")
 async def handle_task(message: Message):
     """
     Consumes messages from 'in_topic' and
