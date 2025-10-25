@@ -1,9 +1,9 @@
 # Observability and Logging
 FastPubSub is designed for production environments, where just `running` code isn't enough—you need to understand what it's doing. To support this, the framework includes a powerful, "batteries-included" system for logging and Application Performance Monitoring (APM) that requires minimal setup.
 
-These systems are built to work together to provide automatic **log correlation**.
+These systems are built to work together to provide **automatic distributed tracing** and **log correlation**.
 
-## Contextual Logging
+## Logging
 
 You don't need to configure your own logger. The framework provides a pre-configured logger that you can import and use immediately.
 
@@ -25,7 +25,7 @@ You don't have to do anything to get the most important context. The framework a
 
 Any log you write inside a subscriber will be automatically tagged when a message arrive.
 
-### Adding Your Own Context
+### Custom Logger Contextualization
 
 You can add your own custom context using the logger.contextualize() method. This is perfect for tagging logs with data specific to a single task.
 
@@ -48,7 +48,7 @@ async def handle_task(message: Message):
 **Output (Text):**
 
 ```shell
-2025-10-25 13:30:00,123 | INFO     ... | Processing task for user. | message_id=12345 topic_name=in_topic user_id=u_abc
+2025-10-25 13:30:00,123 | INFO     ... | Processing task for user. | message_id=12345 topic_name=in_topic user_id=123
 2025-10-25 13:30:00,124 | WARN     ... | User processing had a minor issue. | message_id=12345 topic_name=in_topic user_id=123
 2025-10-25 13:30:00,125 | INFO     ... | This log will NOT have the user_id tag. | message_id=12345 topic_name=in_topic
 ```
@@ -58,7 +58,7 @@ async def handle_task(message: Message):
 
 For production, you can switch the logger's output to structured JSON by setting a single environment variable. This is ideal for log aggregation platforms like Datadog, Splunk, or Google Cloud Logging.
 
-For that you can either set a environment variable or define it on `fastpubsub` CLI.
+For that you can either set a environment variable or user a flag on `fastpubsub` CLI.
 
 ```shell
 export FASTPUBSUB_ENABLE_LOG_SERIALIZE=1
@@ -109,9 +109,23 @@ With this command `fastpubsub` will then automatically create a transaction for 
 
 ## Automatic Log Correlation (The Best Part)
 
-The real power is how logging and APM work together. When an APM provider (like New Relic) is active, the framework automatically extracts the `trace_id` and `span_id` from the current trace. It then automatically injects them into the logger's context.
+The real power of this system is how it enables Distributed Tracing right out of the box, which in turn provides automatic log correlation.
 
-This means every single log message generated during a task's execution is automatically tagged with its corresponding trace context. When you view a slow or failed trace in your APM platform, you can instantly find all the logs for that exact event, and vice-versa.
+The framework propagates the trace context (e.g., `traceparent` and `tracestate`) by automatically reading and writing them to the Pub/Sub message's attributes. This process is fully automatic and links your entire microservices architecture together:
+
+* **Subscriber Receives Message:** When a subscriber receives a message, it first checks the attributes for an existing trace context.
+  * **If found:** It continues the trace from the upstream service.
+  * **If not found:** It starts a brand new trace for this task.
+
+* **Publisher Sends Message:** When your handler publishes a new message downstream (using `broker.publish()`), the framework automatically takes the current trace context and injects it into the new message's attributes.
+
+This is what enables true end-to-end observability. A single request can now be followed as it jumps from an API, to a Pub/Sub topic, to a consumer, and then to another Pub/Sub topic.
+
+### Log Correlation as a Side-Effect
+
+The framework automatically extracts the trace_id and span_id from the current trace (whether it's new or continued) and injects them into the logger's context.
+
+This means every log message is automatically tagged, linking your logs directly to your APM traces. When you view a slow trace in your APM platform, you can instantly find all the logs for that exact event.
 
 **Output (JSON with New Relic enabled):**
 
@@ -128,6 +142,10 @@ This means every single log message generated during a task's execution is autom
   "span_id": "bf9a7b312a..._1"
 }
 ```
+
+### A Point of Attention: Message Size
+
+This propagation works by adding `traceparent` and `tracestate` values to the message attributes. This increases the overall size of your message. While the added data is very small (typically under 1KB), be aware of this if you are already publishing messages that are very close to the Google Pub/Sub 10MB size limit.
 
 # Recap
 
