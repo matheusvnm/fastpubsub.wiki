@@ -121,7 +121,7 @@ There are two main limitations to be aware of in the current version:
 
 **Handler Parameter Annotations:** The framework does not yet support FastAPI-style parameter annotations in subscriber handlers for validation of incoming messages. The only parameter supported is the `message: Message` object. This feature is planned for a future release. (Tracked in [GitHub Issue #14](https://github.com/matheusvnm/fastpubsub/issues/14)).
 
--- 
+---
 
 # Recap
 
