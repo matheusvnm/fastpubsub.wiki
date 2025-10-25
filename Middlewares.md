@@ -21,16 +21,7 @@ To create a middleware, you create a class that inherits from `BaseMiddleware` a
 1. `async def on_message(self, message: Message):` Intercepts incoming messages for subscribers.
 2. `async def on_publish(self, data: bytes, ordering_key: str, attributes: dict[str, str] | None):` Intercepts outgoing messages from publishers.
 
-You must call the `await super().on_message(...)` or `await super().on_publish(...)` method to pass control to the next middleware in the chain (or to the handler/publisher itself). In case you don't do that, FastPubSub will break the **Chain of Responsibility** and then the application will fail.
-
-It is important to understand that FastPubSub middlewares are not the same as FastAPI/Starlette middlewares. FastPubSub is a FastAPI application, so both middleware systems can coexist, but they are not interchangeable.
-
-* **FastAPI Middlewares:** Intercept HTTP requests and use an `async def __call__(self, request: Request, call_next)` signature.
-* **FastPubSub Middlewares:** Intercept Pub/Sub messages and use an `async def on_message(self, message: Message)` signature.
-
-You cannot use a FastAPI middleware to intercept Pub/Sub messages, or vice-versa. 
-
-Said that, here's an example of a FastPubSub middleware that logs both incoming and outgoing events:
+You must call the `await super().on_message(...)` or `await super().on_publish(...)` method to pass control to the next middleware in the chain (or to the handler/publisher itself). In case you don't do that, FastPubSub will break the **Chain of Responsibility** and then the application will fail. Here's an example of a FastPubSub middleware that logs both incoming and outgoing events:
 
 
 ```python
