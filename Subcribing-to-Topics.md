@@ -134,7 +134,6 @@ sequenceDiagram
 5. After the 5-second non-blocking sleep is over, the event loop will resume the handler where it left off.
 
 
------
 
 ## Handling Push Subscriptions
 
@@ -158,12 +157,6 @@ async def handle_push_message(data: PushMessage):
 ```
 
 ---
-
-
-## Known Limitations 
-
-TODO: Add a description about the use of unary pull rather than streaming pull.
-TODO: Add that we only support message: Message input for now.
 
 # Recap
 
