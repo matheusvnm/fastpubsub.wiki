@@ -77,7 +77,7 @@ The two systems have separate middleware and exception-handling pipelines.
 
 * **FastAPI / Starlette Middlewares & Handlers:** These intercept HTTP requests and responses. You use them to handle things like `Authorization` headers, logging HTTP requests, or catching `RequestValidationError`.
 
-* **FastPubSub Middlewares:** These intercept **Pub/Sub messages** as they are being consumed. You use them to handle things like message-level validation or custom exception handling for consumer tasks.
+* **FastPubSub Middlewares:** These intercept **Pub/Sub messages** as they are being consumed and/or published to other topics. You use them to handle things like message-level validation, instrumentation or custom exception handling for consumer tasks.
 
 You **cannot** use a FastAPI middleware to intercept a Pub/Sub message, and you cannot use a FastPubSub middleware to intercept an HTTP request. Errors that happen inside a `@broker.subscriber` function will not be caught by FastAPI's `@app.exception_handler`.
 
@@ -89,6 +89,14 @@ FastAPI's powerful Dependency Injection system (using `Depends`) is an HTTP-only
 
 * It does not apply to `@broker.subscriber` handlers. The message-handling system does not use FastAPI's DI, so you cannot inject dependencies into your consumer functions this way.
 
+
+## Current Limitations
+
+There are two main limitations to be aware of in the current version:
+
+**API-Only Mode:** FastPubSub currently requires at least one **@broker.subscriber** to be defined to run. An "API-only" mode (where the application only serves HTTP endpoints) is planned but not yet supported. (Tracked in [GitHub Issue #13](https://github.com/matheusvnm/fastpubsub/issues/13)).
+
+**Handler Parameter Annotations:** The framework does not yet support FastAPI-style parameter annotations in subscriber handlers for validation of incoming messages. The only parameter supported is the `message: Message` object. This feature is planned for a future release. (Tracked in [GitHub Issue #14](https://github.com/matheusvnm/fastpubsub/issues/14)).
 
 
 # Recap
