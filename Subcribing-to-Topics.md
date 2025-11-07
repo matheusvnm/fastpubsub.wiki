@@ -156,9 +156,9 @@ async def handle_push_message(data: PushMessage):
     return {"status": "ok"}
 ```
 
----
 
-# Recap
+
+## Recap
 
 In this section, you've learned:
 
