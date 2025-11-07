@@ -1,4 +1,4 @@
-# Production Deployment
+# Production Deployment Guido
 
 FastPubSub applications are designed to be simple to run and scale in production. The `fastpubsub run` command is the standard way to run your application. It uses Uvicorn under the hood, a lightning-fast ASGI server, and is production-ready.
 
@@ -13,7 +13,6 @@ This guide covers the main concepts and strategies for running your consumers re
 
 
 ## Deployment Concepts
-
 
 
 
@@ -170,9 +169,9 @@ CMD [".venv/bin/fastpubsub", "run", "my_project.main:app", "--host", "0.0.0.0", 
 
 After creating this image you should push it to a container registry (like Google Artifact Registry, Docker Hub, or GitHub Container Registry). In this way your Kubernetes Control-Plane can pull it for further deployments.
 
-### 3. Kubernetes Deployment Manifest
+### 3. Create Your Kubernetes Deployment Manifest
 
-After setting the image and push it to a registry now we need to create our `deployment.yaml`. It file defines how Kubernetes should run and manage your application.
+After setting the image and push it to a registry now we need to create our `deployment.yaml`. It is a file that defines how Kubernetes should run and manage your application.
 
 It includes:
 
