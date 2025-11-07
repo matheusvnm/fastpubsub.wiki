@@ -29,5 +29,7 @@ Following the Semantic Versioning conventions, any version below `1.0.0` could p
 
 ### Upgrading FastPubSub: Always test you code
 
-We guess it is not needed to say how important is to have a suite of unit and integration tests automated for your project, right? This is specially important when it comes to upgrading the version of libraries. By having tests, you can safely upgrade the `fastpubsub` version for a more recent one, and make sure that all your code is working correctly by running your tests. If everything works smoothly than you can pin fastpubsub dependency version to a more recent one.
+We guess it is not needed to say how important is to have a suite of unit and integration tests automated for your project, right? This is specially important when it comes to upgrading the version of libraries. 
+
+By having tests, you can safely upgrade the `fastpubsub` version for a more recent one, and make sure that all your code is working correctly by running your tests. If everything works smoothly than you can pin fastpubsub dependency version to a more recent one.
 
