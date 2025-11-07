@@ -288,14 +288,14 @@ Here's the summary of the deployment strategies:
 
 * Entrypoint: Always use` fastpubsub run my_app.main:app` to start your application.
 * Configuration: Load sensitive config from environment variables, not hardcoded.
-* Logging: Log to `stdout`/`stderr` and let your orchestrator handle aggregation.
+* Logging: Log to `stdout` and `stderr` and let your orchestrator handle aggregation.
 * **Kubernetes:**
 * Use a **multi-stage** build for a small, secure Docker image.
   * Set `--workers 1` in your `Dockerfile` `CMD`.
   * Scale by increasing the `replicas` count in your K8s `Deployment`.
   * Use `env` or `secretKeyRef` to inject configuration.
-  * Use the built-in `/consumers/alive` and `/consumers/ready` endpoints for livenessProbe and readinessProbe.
+  * Use the built-in `/consumers/alive` and `/consumers/ready` endpoints for `livenessProbe` and `readinessProbe`.
   * Set `terminationGracePeriodSeconds` to allow for graceful shutdowns.
 * **Virtual Machine:**
-  * Set `--workers `N based on your VM's CPU cores (e.g., `(2 * CPU_CORES) + 1`).
+  * Set `--workers N` based on your VM's CPU cores (e.g., `(2 * CPU_CORES) + 1`).
   * Use `systemd` to manage the process as a long-running service.
