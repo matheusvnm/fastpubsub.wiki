@@ -10,6 +10,8 @@
     - [Command-line Interface (CLI)](https://github.com/matheusvnm/fastpubsub/wiki/Command%E2%80%90Line-Interface-(CLI))
     - [FastAPI Integration](https://github.com/matheusvnm/fastpubsub/wiki/FastAPI-Integration)
     - [Observability and Logging](https://github.com/matheusvnm/fastpubsub/wiki/Observability-and-Logging)
- - [Production Deployment Guide](https://github.com/matheusvnm/fastpubsub/wiki/Production-Deployment-Guide) 
+ - [Deployment]()
+    - [FastPubSub Versions]()
+    - [Production Deployment Guide](https://github.com/matheusvnm/fastpubsub/wiki/Production-Deployment-Guide) 
 
 [//]: # (Add the probe explanaition on deployment guide)
