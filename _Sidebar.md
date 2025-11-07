@@ -11,7 +11,6 @@
     - [FastAPI Integration](https://github.com/matheusvnm/fastpubsub/wiki/FastAPI-Integration)
     - [Observability and Logging](https://github.com/matheusvnm/fastpubsub/wiki/Observability-and-Logging)
  - [Deployment]()
-    - [FastPubSub Versions]()
+    - [FastPubSub Versions](https://github.com/matheusvnm/fastpubsub/wiki/About-FastPubSub-versions)
     - [Production Deployment Guide](https://github.com/matheusvnm/fastpubsub/wiki/Production-Deployment-Guide) 
 
-[//]: # (Add the probe explanaition on deployment guide)
