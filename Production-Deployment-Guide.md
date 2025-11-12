@@ -285,7 +285,7 @@ You would then use `systemctl enable fastpubsub` to make it start on boot and `s
 ## Recap
 Here's the summary of the deployment strategies:
 
-* Entrypoint: Always use` fastpubsub run my_app.main:app` to start your application.
+* Entrypoint: Always use `fastpubsub run my_app.main:app` to start your application.
 * Configuration: Load sensitive config from environment variables, not hardcoded.
 * Logging: Log to `stdout` and `stderr` and let your orchestrator handle aggregation.
 * **Kubernetes:**
