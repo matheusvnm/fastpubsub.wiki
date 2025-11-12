@@ -1,4 +1,4 @@
-# Production Deployment Guido
+# Production Deployment Guide
 
 FastPubSub applications are designed to be simple to run and scale in production. The `fastpubsub run` command is the standard way to run your application. It uses Uvicorn under the hood, a lightning-fast ASGI server, and is production-ready.
 
