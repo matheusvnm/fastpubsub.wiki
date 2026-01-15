@@ -200,15 +200,18 @@ async def test_publish():
 When this application runs, the broker will register the following subscribers, demonstrating how the prefixes are stacked:
 
 * `handle_message_core`:
-  * **Prefixes:** **core**
+  * **Prefixes:** `core
+  * **Alias on Subscriber:** `core_handler`
   * **Final Alias:** `core.core_handler`
 
 * `handle_message_banking`:
   * **Prefixes:** `core` (from `core_router`) + `banking` (from `banking_router`)
+  * **Alias on Subscriber:** `banking_handler`
   * **Final Alias:** `core.banking.banking_handler`
 
 * `handle_message_finance:`
    * **Prefixes:** `core` (from `core_router`) + `finance` (from `finance_router`)
+   * **Alias on Subscriber:** `finance_handler`
    * **Final Alias:** `core.finance.finance_handler`
 
 

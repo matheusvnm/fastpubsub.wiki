@@ -27,9 +27,49 @@ If you use any other tool to manage your installations, like `uv`, `poetry`, `pi
 As we mentioned, following the Semantic Versioning conventions means that any version below `1.0.0` could potentially add breaking changes. Hence, while the framework is on version `0.x.x`, any minor change can add/change features that will break the public contracts. That is why you should pin you application as close to the version you are currently using as possible (e.g., `fastpubsub>=0.3.0,<0.4.0`). 
 
 
-### Upgrading FastPubSub: Always test you code
+### Upgrading FastPubSub: Always test your code
 
-We guess it is not needed to say how important is to have a suite of automated unit and integration tests for your project, right? Well, this is specially important when it comes to upgrading the version of libraries. 
+We guess it is not needed to say how important it is to have a suite of automated unit and integration tests for your project, right? Well, this is especially important when it comes to upgrading the version of libraries. 
 
-By having tests, you can safely upgrade the `fastpubsub` version for a more recent one, and make sure that all your code is working correctly by running your tests. If everything works smoothly than you can pin `fastpubsub` dependency version to a more recent one.
+By having tests, you can safely upgrade the `fastpubsub` version to a more recent one, and make sure that all your code is working correctly by running your tests. If everything works smoothly then you can pin `fastpubsub` dependency version to a more recent one.
+
+---
+
+## Documentation Code Conventions
+
+To maintain consistency across all FastPubSub documentation and examples, we follow these naming conventions:
+
+### Standard Placeholders
+
+- **Project ID:** `"your-project-id"` (for production examples)
+- **Emulator Project ID:** `"fastpubsub-local"` (for local development/emulator examples)
+- **Topic Names:** Use hyphen-case (e.g., `"user-events"`, `"order-created"`, `"payment-processed"`)
+- **Subscription Names:** Follow the pattern `"{topic-name}-subscription"` (e.g., `"user-events-subscription"`)
+
+### Standard Variable Names
+
+- **Broker:** `broker`
+- **App:** `app`
+- **Message:** `message`
+- **Publisher:** `{topic}_publisher` or simply `publisher` (e.g., `user_events_publisher`)
+
+### Example
+
+```python
+from fastpubsub import FastPubSub, PubSubBroker, Message
+
+# Standard naming
+broker = PubSubBroker(project_id="your-project-id")
+app = FastPubSub(broker)
+
+@broker.subscriber(
+    alias="user-handler",
+    topic_name="user-events",
+    subscription_name="user-events-subscription",
+)
+async def handle_message(message: Message):
+    print(f"Processing message: {message.id}")
+```
+
+These conventions ensure that all code examples are clear, consistent, and easy to understand across the documentation.
 

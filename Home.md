@@ -37,19 +37,19 @@ class Address(BaseModel):
     number: str = Field(..., examples=["1548"])
 
 
-broker = PubSubBroker(project_id="some-project-id")
+broker = PubSubBroker(project_id="your-project-id")
 app = FastPubSub(broker)
 
 @app.post("/addresses/")
 async def create_address(address: Address):
     logger.info(f"Address received: {address}")
-    await broker.publish(topic_name="in_topic", data=address)
+    await broker.publish(topic_name="address-events", data=address)
     return {"message": "Address published"}
 
 @broker.subscriber(
-    alias="my_handler",
-    topic_name="in_topic",
-    subscription_name="sub_name",
+    alias="address-handler",
+    topic_name="address-events",
+    subscription_name="address-events-subscription",
 )
 async def handle_message(message: Message):
    logger.info(f"The message {message.id} arrived.")
@@ -102,14 +102,25 @@ You should see the following output in the application's logs:
 2025-10-17 11:37:30,363 | INFO     | 85799:132569661355840 | runner:run:55 | FastPubSub app starting...
 2025-10-17 11:37:30,650 | INFO     | 85799:132569661355840 | tasks:start:74 | The handle_message handler is waiting for messages.
 2025-10-17 11:37:33,791 | INFO     | 85799:132569661355840 | basic:create_address:15 | Address received: street='5th Avenue' number='1548'
-2025-10-17 11:37:33,821 | INFO     | 85799:132569661355840 | pubsub:publish:305 | Message published for topic projects/some-project-id/topics/in_topic with id 1
-2025-10-17 11:37:33,832 | INFO     | 85799:132569661355840 | basic:handle_message:25 | The message 1 arrived. | name=handle_message message_id=1 topic_name=in_topic
-2025-10-17 11:37:33,832 | INFO     | 85799:132569661355840 | basic:handle_message:27 | Address: street='5th Avenue' number='1548' | name=handle_message message_id=1 topic_name=in_topic
-2025-10-17 11:37:33,851 | INFO     | 85799:132569661355840 | tasks:_consume:131 | Message successfully processed. | name=handle_message message_id=1 topic_name=in_topic
+2025-10-17 11:37:33,821 | INFO     | 85799:132569661355840 | pubsub:publish:305 | Message published for topic projects/your-project-id/topics/address-events with id 1
+2025-10-17 11:37:33,832 | INFO     | 85799:132569661355840 | basic:handle_message:25 | The message 1 arrived. | name=address-handler message_id=1 topic_name=address-events
+2025-10-17 11:37:33,832 | INFO     | 85799:132569661355840 | basic:handle_message:27 | Address: street='5th Avenue' number='1548' | name=address-handler message_id=1 topic_name=address-events
+2025-10-17 11:37:33,851 | INFO     | 85799:132569661355840 | tasks:_consume:131 | Message successfully processed. | name=address-handler message_id=1 topic_name=address-events
 ```
 
 As you may notice the logs have lots of information about the the message consumption. You will see the `message_id`, `topic_name` and the handler `name` responsible for processing the messages. FastPubSub takes care of adding context to its own logs so all the useful information about the processing is included in it. This will be useful for tracking thing when they are not working properly, as we will discuss in the deployment section.
 
+---
+
+# More Examples
+
+For more complete examples and advanced usage patterns, check out the [examples directory](https://github.com/matheusvnm/fastpubsub/tree/master/examples) in the FastPubSub repository:
+
+- **Basic Usage**: Simple subscribers, publishers, and cross-project communication
+- **Routers**: Organizing subscribers with prefixes and nested hierarchies
+- **Middlewares**: Custom middleware implementations and hierarchy patterns
+
+These examples demonstrate real-world scenarios and best practices for building production applications with FastPubSub.
 
 ---
 
@@ -121,3 +132,4 @@ In this tutorial, you have learned:
 - The two principal classes of an application  (`FastPubSub` and `PubSubBroker`) and what are their roles.
 - How to create a simple FastPubSub application with a subscriber and a publisher.
 - How to create a FastAPI endpoint to publish messages to a Pub/Sub topic.
+- Where to find more complete examples in the repository.

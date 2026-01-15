@@ -1,7 +1,5 @@
 # Observability and Logging
-FastPubSub is designed for production environments, where just `running` code isn't enough—you need to understand what it's doing. To support this, the framework includes a powerful, "batteries-included" system for logging and Application Performance Monitoring (APM) that requires minimal setup.
-
-These systems are built to work together to provide **automatic distributed tracing** and **log correlation**.
+FastPubSub is designed for production environments, where just `running` code isn't enough—you need to understand what it's doing. To support this, the framework includes a powerful, "batteries-included" logging system that requires minimal setup.
 
 ## Logging
 
@@ -83,73 +81,236 @@ Output (JSON)
 }
 ```
 
-## Application Performance Monitoring (APM)
+---
 
-Gaining insight into your message-based application is critical. For that `fastpubsub` includes built-in support for Application Performance Monitoring (APM) providers to trace the journey of each message through your system.  
+## Health Check Endpoints
 
-Use the `--apm` flag (or enviroment variable `FASTPUBSUB_APM_PROVIDER`) to enable an APM provider. When enabled, `fastpubsub` will automatically start and end a trace for each message processed by a subscriber, making it easy to monitor processing times and track down errors.
+FastPubSub applications provide built-in health check endpoints when using the `FastPubSub` class (FastAPI integration).
 
+### Liveness Probe
 
-**Example: Running with New Relic**
+Checks if the application is running:
 
-To run your application with New Relic tracing enabled, first install the optional package for compatibility.
-
-```shell
-pip install fastpubsub[newrelic]
+```bash
+curl http://localhost:8000/consumers/alive
+# Response: 200 OK
 ```
 
-After that you simply has to pass the provider to the run command:
+Use in Kubernetes:
 
-```shell
-fastpubsub run ... --apm newrelic
+```yaml
+livenessProbe:
+  httpGet:
+    path: /consumers/alive
+    port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 5
 ```
 
-With this command `fastpubsub` will then automatically create a transaction for each message, linking it to upstream traces if context is provided in the message attributes. Also the framework will add the trace context to the message attribute for other application to consume downstream. This is specially useful for linking different consumers on the same trace but on different projects. 
+### Readiness Probe
 
+Checks if the application is ready to process messages:
 
-## Automatic Log Correlation (The Best Part)
-
-The real power of this system is how it enables Distributed Tracing right out of the box, which in turn provides automatic log correlation.
-
-The framework propagates the trace context (e.g., `traceparent` and `tracestate`) by automatically reading and writing them to the Pub/Sub message's attributes. This process is fully automatic and links your entire microservices architecture together:
-
-* **Subscriber Receives Message:** When a subscriber receives a message, it first checks the attributes for an existing trace context.
-  * **If found:** It continues the trace from the upstream service.
-  * **If not found:** It starts a brand new trace for this task.
-
-* **Publisher Sends Message:** When your handler publishes a new message downstream (using `broker.publish()`), the framework automatically takes the current trace context and injects it into the new message's attributes.
-
-This is what enables true end-to-end observability. A single request can now be followed as it jumps from an API, to a Pub/Sub topic, to a consumer, and then to another Pub/Sub topic.
-
-### Log Correlation as a Side-Effect
-
-The framework automatically extracts the context from the current trace (whether it's new or continued) and injects them into the logger's context. This means every log message is automatically tagged, linking your logs directly to your APM traces. When you view a slow trace in your APM platform, you can instantly find all the logs for that exact event.
-
-**Output (JSON with New Relic enabled):**
-
-```json
-
-{
-  "timestamp": "2025-10-25 13:30:00,123",
-  "level": "INFO",
-  "message": "Processing task for user.",
-  "message_id": "12345",
-  "topic_name": "in_topic",
-  "user_id": "u_abc",
-  "trace_id": "bf9a7b312a..._0",
-  "span_id": "bf9a7b312a..._1"
-}
+```bash
+curl http://localhost:8000/consumers/ready
+# Response: 200 OK if subscribers are running
 ```
 
-### A Point of Attention: Message Size
+Use in Kubernetes:
 
-This propagation works by adding `traceparent` and `tracestate` values to the message attributes. This increases the overall size of your message. While the added data is very small (typically under 1KB), be aware of this if you are already publishing messages that are very close to the Google Pub/Sub 10MB size limit.
+```yaml
+readinessProbe:
+  httpGet:
+    path: /consumers/ready
+    port: 8000
+  initialDelaySeconds: 5
+  periodSeconds: 3
+```
+
+---
+
+## Log Aggregation Best Practices
+
+### Structured Logging Format
+
+Always use structured logging in production:
+
+```bash
+# Enable JSON logging
+fastpubsub run app:app --log-serialize
+```
+
+### Log Levels
+
+Use appropriate log levels:
+
+```python
+from fastpubsub.logger import logger
+
+@broker.subscriber(...)
+async def handler(message: Message):
+    logger.debug("Received message details", extra={"raw_data": message.data})
+    logger.info("Processing order", extra={"order_id": get_order_id(message)})
+    logger.warning("Inventory low", extra={"sku": sku, "quantity": qty})
+    logger.error("Payment failed", extra={"reason": reason, "user_id": user_id})
+    logger.critical("Database unreachable", extra={"attempts": attempts})
+```
+
+**Production log level:**
+```bash
+fastpubsub run app:app --log-level info --log-serialize
+```
+
+### Cloud Logging Integration
+
+For Google Cloud Logging:
+
+```python
+import google.cloud.logging
+from fastpubsub.logger import logger
+
+# Set up Cloud Logging
+client = google.cloud.logging.Client()
+client.setup_logging()
+
+# Your existing code works unchanged
+@broker.subscriber(...)
+async def handler(message: Message):
+    logger.info("Message processed")  # Automatically sent to Cloud Logging
+```
+
+---
+
+## Alerting Patterns
+
+### Error Rate Alerts
+
+```python
+from fastpubsub import BaseMiddleware, Message, Middleware
+import asyncio
+
+class AlertingMiddleware(BaseMiddleware):
+    def __init__(self, error_threshold: int = 10, window_seconds: int = 60):
+        super().__init__()
+        self.error_threshold = error_threshold
+        self.window_seconds = window_seconds
+        self.error_count = 0
+        self.alert_sent = False
+    
+    async def on_message(self, message: Message):
+        try:
+            result = await super().on_message(message)
+            return result
+        except Exception as e:
+            self.error_count += 1
+            
+            # Check if threshold exceeded
+            if self.error_count >= self.error_threshold and not self.alert_sent:
+                await self.send_alert(f"High error rate: {self.error_count} errors")
+                self.alert_sent = True
+            
+            raise
+    
+    async def send_alert(self, message: str):
+        # Send to PagerDuty, Slack, etc.
+        logger.critical(f"ALERT: {message}")
+
+broker = PubSubBroker(
+    project_id="your-project-id",
+    middlewares=[Middleware(AlertingMiddleware, error_threshold=10)]
+)
+```
+
+### Dead Letter Queue Monitoring
+
+```python
+@broker.subscriber(
+    alias="dlq-monitor",
+    topic_name="orders-dlq",
+    subscription_name="dlq-monitor-subscription",
+)
+async def monitor_dead_letters(message: Message):
+    # Alert on DLQ messages
+    logger.critical("Message sent to DLQ", extra={
+        "message_id": message.id,
+        "original_topic": message.attributes.get("original_topic"),
+        "failure_count": message.attributes.get("delivery_attempt"),
+    })
+    
+    # Send to alerting system
+    await send_alert_to_ops(
+        severity="high",
+        message=f"DLQ message: {message.id}",
+        context=message.attributes
+    )
+```
+
+---
+
+## Performance Monitoring
+
+### Latency Tracking
+
+```python
+import time
+from fastpubsub import BaseMiddleware, Message
+
+class LatencyMiddleware(BaseMiddleware):
+    async def on_message(self, message: Message):
+        # Calculate age of message
+        if message.publish_time:
+            age_seconds = (datetime.now(timezone.utc) - message.publish_time).total_seconds()
+            logger.info(f"Message age: {age_seconds:.2f}s")
+            
+            if age_seconds > 300:  # 5 minutes
+                logger.warning(f"Old message detected: {age_seconds:.2f}s old")
+        
+        # Track processing time
+        start_time = time.monotonic()
+        result = await super().on_message(message)
+        processing_time = (time.monotonic() - start_time) * 1000
+        
+        logger.info(f"Processing took {processing_time:.2f}ms")
+        
+        return result
+```
+
+---
+
+## Debugging Tips
+
+### Enable Debug Logging
+
+```bash
+fastpubsub run app:app --log-level debug --log-colorize
+```
+
+### Trace Specific Messages
+
+```python
+from fastpubsub.logger import logger
+
+@broker.subscriber(...)
+async def handler(message: Message):
+    # Log full message details for debugging
+    logger.debug("Full message", extra={
+        "message_id": message.id,
+        "data": message.data.decode("utf-8"),
+        "attributes": message.attributes,
+        "ordering_key": message.ordering_key,
+        "publish_time": message.publish_time.isoformat() if message.publish_time else None,
+    })
+```
+
+---
 
 # Recap
-
 
 * **Logging:** A pre-configured logger is provided. Just `from fastpubsub.logger import logger` and use it.
 * **Context:** The logger is context-aware. The framework automatically adds `message_id`, `topic_name`, etc., to all logs.
 * **JSON Logs:** Enable structured logging for production via `--log-serialize`.
-* **APM:** Enable APM tracing (like New Relic) by installing the extra (`pip install fastpubsub[newrelic]`) and setting one flag (`--apm`).
-* **Auto-Correlation:** When APM is enabled, the framework automatically adds the trace context to every log message, linking your logs and traces together with zero effort.
+* **Health Checks:** Built-in `/consumers/alive` and `/consumers/ready` endpoints for orchestration
+* **Alerting:** Monitor error rates, DLQs, and performance metrics with custom middleware
+* **Log Levels:** Use appropriate log levels (debug, info, warning, error, critical) for different scenarios
+
+With these logging and observability tools, you can confidently monitor and debug your FastPubSub applications in production!

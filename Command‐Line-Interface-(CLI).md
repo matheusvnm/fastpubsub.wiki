@@ -96,29 +96,6 @@ fastpubsub run my_project.main:app --log-level debug --log-serialize
 ```
 
 
-### Observability with APM Providers
-
-Gaining insight into your message-based application is critical. For that `fastpubsub` includes built-in support for Application Performance Monitoring (APM) providers to trace the journey of each message through your system. 
-
-Use the `--apm` flag to enable an APM provider. When enabled, fastpubsub will automatically start and end a trace for each message processed by a subscriber, making it easy to monitor processing times and track down errors.
-
-
-**Example: Running with New Relic**
-
-To run your application with New Relic tracing enabled, first install the optional package for compatibility. :
-
-```shell
-pip install fastpubsub[newrelic]
-```
-
-After that you simply has to pass the provider to the run command:
-
-```shell
-fastpubsub run my_project.main:app --workers 4 --apm newrelic
-```
-
-With this command `fastpubsub` will then automatically create a transaction for each message, linking it to upstream traces if context is provided in the message attributes. Also the framework will add the trace context to the message attribute for other application to consume downstream. This is specially useful for linking different consumers on the same trace but on different projects. 
-
 ### Under the Hood: Integration with Uvicorn
 
 The `fastpubsub` CLI is a convenient and powerful wrapper around Uvicorn, the industry-standard ASGI server. This integration means you get the benefits of a production-grade server without needing to manage separate processes for your web server and your Pub/Sub workers.
