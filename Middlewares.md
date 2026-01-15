@@ -230,7 +230,7 @@ graph TD
 
 
 ```
-
+Keep in mind though that this order may not be the same for you, since it depends on the order you defined on adding those middlewares to the application.
 
 ---
 
@@ -298,5 +298,3 @@ broker.include_middleware(GZipMiddleware, compresslevel=5)  # ✅ With arguments
 * **The** `super()` **call:** You must call `await super().on_message(...)` or `await super().on_publish(...)` to pass control to the next item in the chain.
 * **Multiple Ways to Apply:** Middlewares can be applied globally at the Broker, at the domain level on a Router, or to a single Subscriber/Publisher.
 * **Execution Order:** The hierarchy is stacked and reversed.
-  * **Incoming:** `Broker` -> `Router` -> `Subscriber` -> `Handler`
-  * **Outgoing:** `Publisher` -> `Router`-> `Broker` -> `Pub/Sub`
